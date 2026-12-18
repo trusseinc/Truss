@@ -4,7 +4,7 @@ import { CallToAction } from "@/components/CallToAction";
 import { PersonIcon } from "@/components/Icons";
 
 const DESCRIPTION =
-  "Truss is built by Shiv Khera, a Harvard student who builds the product, and Devan Labbe, co-founder of TMD Remodeling in Revere, Massachusetts.";
+  "Truss is built by Devan Labbe, co-founder of TMD Remodeling in Salem, Massachusetts, and Shiwaum Khera, a Harvard student who builds the product.";
 
 export const metadata: Metadata = {
   title: "Founders",
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 
 type Founder = {
   name: string;
-  /** PLACEHOLDER until the founders' titles are decided: it stays visible on the page on purpose. */
   title: string;
   bio: string[];
   /** A square photo under /public, or null for an empty, marked picture slot. */
@@ -24,24 +23,24 @@ type Founder = {
 
 const FOUNDERS: Founder[] = [
   {
-    name: "Shiv Khera",
-    title: "[SHIV'S TITLE]",
-    bio: [
-      "Shiv Khera is a student at Harvard, studying computer science and entrepreneurship.",
-      "Shiv builds the Truss product: the iPhone app and the web app.",
-      "That work turns the paperwork of a construction job, from the estimate to the last invoice, into one place to run it.",
-    ],
-    photo: "/founders/shiwaum.jpg",
-  },
-  {
     name: "Devan Labbe",
-    title: "[DEVAN'S TITLE]",
+    title: "CEO",
     bio: [
-      "Devan Labbe is a co-founder of TMD Remodeling in Revere, Massachusetts.",
+      "Devan Labbe is a co-founder of TMD Remodeling in Salem, Massachusetts.",
       "Devan runs jobs every day, with the same estimates, contracts, change orders and invoices that Truss replaces.",
       "Devan brings that experience of running jobs to Truss.",
     ],
     photo: "/founders/devan.jpg",
+  },
+  {
+    name: "Shiwaum Khera",
+    title: "CTO",
+    bio: [
+      "Shiwaum Khera is a student at Harvard, studying computer science and entrepreneurship.",
+      "Shiwaum builds the Truss product: the iPhone app and the web app.",
+      "That work turns the paperwork of a construction job, from the estimate to the last invoice, into one place to run it.",
+    ],
+    photo: "/founders/shiwaum.jpg",
   },
 ];
 
