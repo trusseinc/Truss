@@ -1,6 +1,6 @@
 # trusspayroll.com
 
-The landing site for Truss: Home, Pricing and Founders. Next.js 14 (App Router), TypeScript and Tailwind CSS.
+The landing site for Truss: Home, Pricing and Team. Next.js 14 (App Router), TypeScript and Tailwind CSS.
 Deployed by Vercel (project "truss") on every push to `main`.
 
 ```bash
@@ -17,7 +17,8 @@ npm run build
 | --- | --- |
 | `app/page.tsx` | Home: hero, the three feature rows, How it works, the closing call to action. |
 | `app/pricing/` | Pricing: the Monthly / Yearly switch and plan cards (`PlanCards.tsx`), the comparison table, the FAQ. |
-| `app/founders/page.tsx` | Founders: the founder cards (titles and photos are set here) and "Why we built Truss". |
+| `app/team/page.tsx` | Team: the team members (names, titles, facts and photos are set here) and "Why we built Truss". `/founders` redirects here (308). |
+| `app/team/CameraHeading.tsx` | The "Our [camera] team" heading and the instant-photo animation. |
 | `lib/plans.ts` | The plans and prices. Copied from the backend's `plan_catalog`; change them there first. |
 | `lib/links.ts` | Every outside link: the app, Privacy, Terms, the contact email, the App Store setting. |
 | `components/` | Header, Footer, Wordmark, buttons, the browser frame for screenshots, the App Store badge, line icons. |

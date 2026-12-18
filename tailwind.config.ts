@@ -19,6 +19,10 @@ const config: Config = {
       ink: "#111318",
       "on-ink": "#ffffff",
       brand: "#112141",
+      "brand-tint": "#eef1f7",
+      // Truss orange: #E8662A for fills, badges and lines; #C2531E for orange text (4.6:1 on white).
+      accent: "#e8662a",
+      "accent-text": "#c2531e",
       link: "#2f55a4",
       "tag-green-fill": "#e3f2e8",
       "tag-green-text": "#1e5a34",
@@ -42,6 +46,8 @@ const config: Config = {
       },
       boxShadow: {
         frame: "0 1px 2px rgb(17 19 24 / 0.04), 0 12px 32px -12px rgb(17 19 24 / 0.14), 0 32px 64px -32px rgb(17 19 24 / 0.12)",
+        lift: "0 2px 4px rgb(17 19 24 / 0.04), 0 16px 32px -16px rgb(17 19 24 / 0.16)",
+        photo: "0 1px 2px rgb(17 19 24 / 0.06), 0 10px 24px -8px rgb(17 19 24 / 0.22)",
       },
     },
   },

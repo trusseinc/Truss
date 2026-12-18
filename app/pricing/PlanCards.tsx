@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/Buttons";
 import { CheckIcon } from "@/components/Icons";
 import { APP_URL, ENTERPRISE_MAILTO } from "@/lib/links";
+import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, perMonthCents, price, type Interval, type PlanTerms } from "@/lib/plans";
 
 /** The Monthly / Yearly switch and the four plan cards. Every plan button goes to the app. */
@@ -13,15 +14,21 @@ export function PlanCards() {
   return (
     <div className="mt-10">
       <div className="flex justify-center">
-        <div role="group" aria-label="Billing period" className="inline-flex rounded-control bg-soft p-1">
+        {/* Two equal halves, so the white pill only slides (transform) between them. */}
+        <div role="group" aria-label="Billing period" className="relative inline-grid grid-cols-2 rounded-control bg-soft p-1">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-[6px] bg-white shadow-[0_1px_2px_rgb(17_19_24/0.08)] transition-transform duration-300 motion-reduce:transition-none"
+            style={{ transform: interval === "yearly" ? "translateX(100%)" : "none", transitionTimingFunction: EASE_OUT }}
+          />
           {(["monthly", "yearly"] as const).map((value) => (
             <button
               key={value}
               type="button"
               aria-pressed={interval === value}
               onClick={() => setBilling(value)}
-              className={`h-9 rounded-[6px] px-4 text-[15px] transition-colors ${
-                interval === value ? "bg-white font-semibold text-text-primary shadow-[0_1px_2px_rgb(17_19_24/0.08)]" : "text-text-muted hover:text-text-primary"
+              className={`relative h-9 rounded-[6px] px-4 text-[15px] transition-colors duration-150 ${
+                interval === value ? "font-semibold text-text-primary" : "text-text-muted hover:text-text-primary"
               }`}
             >
               {value === "monthly" ? "Monthly" : `Yearly, save ${YEARLY_DISCOUNT_PERCENT}%`}
@@ -74,7 +81,7 @@ function PaidCard({ plan, interval, featured = false, children }: { plan: PlanTe
   return (
     <Card
       title={plan.title}
-      amount={price(perMonthCents(plan, interval))}
+      amount={<CountingPrice cents={perMonthCents(plan, interval)} />}
       cadence="/month"
       note={note}
       trial={`${TRIAL_DAYS}-day free trial`}
@@ -98,7 +105,7 @@ function Card({
   children,
 }: {
   title: string;
-  amount: string;
+  amount: React.ReactNode;
   cadence: string | null;
   note: string | null;
   trial?: string;
@@ -110,13 +117,13 @@ function Card({
   return (
     <section
       aria-label={`${title} plan`}
-      className={`flex h-full flex-col rounded-card border bg-white p-6 ${featured ? "border-ink" : "border-border"}`}
+      className={`lift flex h-full flex-col rounded-card p-6 ${
+        featured ? "border-[1.5px] border-brand bg-[linear-gradient(to_bottom,#eef1f7,#ffffff_132px)]" : "border border-border bg-white"
+      }`}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[18px] font-semibold">{title}</h2>
-        {featured && (
-          <span className="rounded-full bg-tag-blue-fill px-2.5 py-0.5 text-[13px] font-medium text-tag-blue-text">Most popular</span>
-        )}
+        {featured && <span className="rounded-full bg-accent px-2.5 py-0.5 text-[13px] font-semibold text-ink">Most popular</span>}
       </div>
       <p className="mt-4 flex items-baseline gap-1">
         <span className="text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{amount}</span>
@@ -141,4 +148,33 @@ function Feature({ children }: { children: React.ReactNode }) {
       <span>{children}</span>
     </li>
   );
+}
+
+/** A price that counts to its new value in 300 ms when the billing period changes (at once with reduce-motion). */
+function CountingPrice({ cents }: { cents: number }) {
+  const [shown, setShown] = useState(cents);
+  const from = useRef(cents);
+
+  useEffect(() => {
+    const start = from.current;
+    if (start === cents) return;
+    if (prefersReducedMotion()) {
+      from.current = cents;
+      const id = requestAnimationFrame(() => setShown(cents));
+      return () => cancelAnimationFrame(id);
+    }
+    const began = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const t = Math.min(1, (now - began) / 300);
+      const eased = 1 - (1 - t) ** 3;
+      const value = t === 1 ? cents : Math.round(start + (cents - start) * eased);
+      from.current = value;
+      setShown(value);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [cents]);
+
+  // Mid-count values keep their cents, so the width doesn't jump on a whole dollar.
+  return <>{shown === cents ? price(shown) : `$${(shown / 100).toFixed(2)}`}</>;
 }

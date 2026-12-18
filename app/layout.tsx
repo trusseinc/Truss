@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -35,7 +36,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <Header />
         <main id="main" className="flex-1">
-          {children}
+          {/* Moving between tabs crossfades the page (150 ms, none with reduce-motion: globals.css). */}
+          <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer />
       </body>

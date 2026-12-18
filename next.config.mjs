@@ -45,6 +45,8 @@ const nextConfig = {
     return [
       { source: "/privacy", destination: "https://pay.trusspayroll.com/privacy", permanent: false },
       { source: "/terms", destination: "https://pay.trusspayroll.com/terms", permanent: false },
+      // Founders is now Team (308).
+      { source: "/founders", destination: "/team", permanent: true },
     ];
   },
 };

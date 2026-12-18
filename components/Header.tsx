@@ -37,9 +37,14 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header
-      className={`sticky top-0 z-40 bg-white transition-[border-color] ${scrolled || open ? "border-b border-border" : "border-b border-transparent"}`}
-    >
+    <header className="sticky top-0 z-40">
+      {/* The light blurred background and the bottom border fade in once the page scrolls. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 border-b border-border bg-white/80 backdrop-blur-md transition-opacity duration-200 ${
+          scrolled || open ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="mx-auto flex h-16 max-w-page items-center px-5 sm:px-8">
         <div className="flex flex-1 basis-0 items-center">
           <Link href="/" aria-label="Truss home" className="rounded-control">
@@ -54,7 +59,7 @@ export function Header() {
                 <Link
                   href={tab.href}
                   aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`rounded-control px-3 py-2 text-[15px] transition-colors ${
+                  className={`link-hover rounded-control px-3 py-2 text-[15px] ${
                     isActive(tab.href) ? "font-semibold text-text-primary" : "text-text-muted hover:text-text-primary"
                   }`}
                 >
@@ -66,7 +71,7 @@ export function Header() {
         </nav>
 
         <div className="flex flex-1 basis-0 items-center justify-end gap-2">
-          <a href={APP_URL} className="hidden rounded-control px-3 py-2 text-[15px] font-medium text-text-primary hover:text-text-muted md:inline-block">
+          <a href={APP_URL} className="link-hover hidden rounded-control px-3 py-2 text-[15px] font-medium text-text-primary md:inline-block">
             Log in
           </a>
           <ButtonLink href={APP_URL} className="hidden md:inline-flex">
@@ -86,7 +91,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="site-menu" aria-label="Main" className="border-t border-border bg-white px-5 pb-5 pt-2 md:hidden">
+        <nav id="site-menu" aria-label="Main" className="border-t border-border px-5 pb-5 pt-2 md:hidden">
           <ul className="flex flex-col">
             {TABS.map((tab) => (
               <li key={tab.href}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PlanCards } from "./PlanCards";
 import { CheckIcon, ChevronDownIcon, DashIcon } from "@/components/Icons";
 import { ButtonLink } from "@/components/Buttons";
+import { Reveal } from "@/components/Reveal";
 import { APP_URL, CONTACT_EMAIL, TERMS_URL } from "@/lib/links";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
 
@@ -75,12 +76,12 @@ export default function PricingPage() {
         </p>
       </section>
 
-      <section aria-labelledby="compare-title" className="border-t border-border">
-        <div className="mx-auto max-w-page px-5 py-20 sm:px-8">
+      <section aria-labelledby="compare-title" className="bg-sidebar">
+        <Reveal className="mx-auto max-w-page px-5 py-20 sm:px-8">
           <h2 id="compare-title" className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">
             Compare plans
           </h2>
-          <div className="mt-8 overflow-x-auto rounded-card border border-border">
+          <div className="mt-8 overflow-x-auto rounded-card border border-border bg-white">
             <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
               <caption className="sr-only">What each plan includes</caption>
               <thead>
@@ -113,16 +114,16 @@ export default function PricingPage() {
           </div>
           <p className="mt-4 text-[14px] text-text-muted">
             Invoices are unlimited on every plan. Enterprise is priced by agreement:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-link underline-offset-2 hover:underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="link-hover text-link">
               {CONTACT_EMAIL}
             </a>
             .
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="faq-title" className="border-t border-border bg-sidebar">
-        <div className="mx-auto max-w-[800px] px-5 py-20 sm:px-8">
+      <section aria-labelledby="faq-title">
+        <Reveal className="mx-auto max-w-[800px] px-5 py-20 sm:px-8">
           <h2 id="faq-title" className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">
             Questions
           </h2>
@@ -139,7 +140,7 @@ export default function PricingPage() {
           </div>
           <p className="mt-6 text-[14px] text-text-muted">
             The full rules are in the{" "}
-            <a href={TERMS_URL} className="text-link underline-offset-2 hover:underline">
+            <a href={TERMS_URL} className="link-hover text-link">
               Terms of Service
             </a>
             .
@@ -149,7 +150,7 @@ export default function PricingPage() {
               Get started free
             </ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

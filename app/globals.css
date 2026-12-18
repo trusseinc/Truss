@@ -33,3 +33,160 @@ summary {
 details[open] .faq-chevron {
   transform: rotate(180deg);
 }
+
+/* ---------------------------------------------------------------------------------------------
+   Motion. Transform and opacity only. Everything is visible in the HTML as served: the hero runs on
+   CSS alone, and an element is hidden for its reveal only by script, only once it is below the fold.
+   With reduce-motion on, nothing moves.
+   --------------------------------------------------------------------------------------------- */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hero: headline, subline, buttons and screenshot fade up in sequence, 80 ms apart, 500 ms each. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+@keyframes fade-up-scale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+}
+.hero-in {
+  animation: fade-up 500ms var(--ease-out) both;
+  animation-delay: calc(var(--step, 0) * 80ms);
+}
+.hero-in-scale {
+  animation: fade-up-scale 500ms var(--ease-out) both;
+  animation-delay: calc(var(--step, 0) * 80ms);
+}
+
+/* Scroll reveals (components/Reveal.tsx sets data-reveal). */
+[data-reveal] {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 12px), 0);
+}
+[data-reveal="hidden"].draw-line {
+  opacity: 1;
+  transform: scaleY(0);
+}
+.draw-line {
+  transform-origin: top left;
+}
+[data-reveal].draw-line {
+  transition-duration: 450ms;
+}
+@media (min-width: 768px) {
+  [data-reveal="hidden"].draw-line {
+    transform: scaleX(0);
+  }
+}
+
+/* Cards that lift 2 px on hover; the softer shadow fades in on a layer, so only opacity animates. */
+.lift {
+  position: relative;
+  transition: transform 200ms var(--ease-out);
+}
+.lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 2px 4px rgb(17 19 24 / 0.04), 0 16px 32px -16px rgb(17 19 24 / 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+  .lift:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Links: an orange underline on hover. */
+.link-hover {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+.link-hover:hover {
+  text-decoration-color: #e8662a;
+}
+
+/* Team: the instant-photo frames. Their landing animation is driven by app/team/CameraHeading.tsx;
+   at rest each one keeps its tilt, and straightens and lifts on hover. */
+.team-photo {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 250ms var(--ease-out);
+}
+@media (hover: hover) {
+  .team-photo:hover {
+    transform: translate3d(0, -6px, 0) rotate(0deg);
+  }
+}
+/* While the script is about to shoot the photos, they wait unseen; if it never runs, a pure-CSS
+   timer shows them after 3 s, so nothing stays hidden. Without script, or with reduce-motion,
+   they are simply there. */
+@keyframes show-late {
+  to {
+    opacity: 1;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .team-row:not([data-shot]) .team-photo,
+  .team-row:not([data-shot]) .team-caption {
+    opacity: 0;
+    animation: show-late 1ms 3s forwards;
+  }
+}
+
+/* Page changes between tabs crossfade (React's view transition), in 150 ms. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-in-scale {
+    animation: none;
+  }
+  [data-reveal] {
+    transition: none;
+  }
+  .lift,
+  .lift::after,
+  .team-photo {
+    transition: none;
+  }
+  .team-photo:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .lift:hover {
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

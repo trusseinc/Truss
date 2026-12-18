@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/Wordmark";
 import { APP_URL, CONTACT_EMAIL, PRIVACY_URL, TABS, TERMS_URL } from "@/lib/links";
 
-const linkClass = "rounded-control text-[15px] text-text-muted hover:text-text-primary";
+const linkClass = "link-hover rounded-control text-[15px] text-text-muted hover:text-text-primary";
 
 export function Footer() {
   return (

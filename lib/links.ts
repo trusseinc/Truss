@@ -15,5 +15,5 @@ export const APP_STORE_URL = (process.env.NEXT_PUBLIC_APP_STORE_URL ?? "").trim(
 export const TABS = [
   { label: "Home", href: "/" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Founders", href: "/founders" },
+  { label: "Team", href: "/team" },
 ] as const;
