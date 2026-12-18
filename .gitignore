@@ -37,3 +37,4 @@ next-env.d.ts
 
 # original uploads (video source, logo originals)
 /assets-src
+/.shots

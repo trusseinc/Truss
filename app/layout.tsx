@@ -1,66 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { Instrument_Serif } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers/Providers";
-import { site } from "@/content/site";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/links";
 
-const sans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-sans",
-  weight: "100 900",
-  display: "swap",
-});
-
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const title = `${site.name} | Construction payroll built for compliance`;
-
-/**
- * Absolute base for Open Graph and Twitter image URLs (link previews need absolute URLs).
- * Set NEXT_PUBLIC_SITE_URL to your custom domain; otherwise Vercel's production URL is used.
- */
-function siteUrl(): URL {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return new URL(explicit.startsWith("http") ? explicit : `https://${explicit}`);
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
-  if (vercel) return new URL(`https://${vercel}`);
-  if (process.env.NODE_ENV === "production") return new URL(`https://${site.domain}`);
-  return new URL(`http://localhost:${process.env.PORT ?? 3000}`);
-}
+// Figtree, as in the web app, served from this site (no request to Google from the browser).
+const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-figtree" });
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl(),
-  title: { default: title, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: {
-    title,
-    description: site.description,
-    type: "website",
-    siteName: site.name,
-    url: "/",
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image", title, description: site.description },
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Truss - Sign and get paid", template: "%s - Truss" },
+  applicationName: "Truss",
+  openGraph: { type: "website", siteName: "Truss", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071B36",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="bg-navy-900 font-sans text-ink antialiased">
-        <Providers>{children}</Providers>
+    <html lang="en" className={figtree.variable}>
+      <body className="flex min-h-screen flex-col bg-bg font-sans text-[16px] text-text-primary">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-on-ink"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

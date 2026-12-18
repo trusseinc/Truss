@@ -1,47 +1,47 @@
 import type { Config } from "tailwindcss";
 
+// The Truss web app's design tokens (app.trusspayroll.com, src/app/globals.css), so the landing site
+// looks like the product. Only these colours exist: Tailwind's stock palette is replaced, not extended.
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx,mdx}", "./components/**/*.{ts,tsx}", "./content/**/*.ts"],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      white: "#ffffff",
+      bg: "#ffffff",
+      sidebar: "#f8f8f9",
+      soft: "#f2f2f4",
+      border: "#ececee",
+      "control-border": "#e2e2e5",
+      "text-primary": "#111318",
+      "text-muted": "#6b6f76",
+      ink: "#111318",
+      "on-ink": "#ffffff",
+      brand: "#112141",
+      link: "#2f55a4",
+      "tag-green-fill": "#e3f2e8",
+      "tag-green-text": "#1e5a34",
+      "tag-orange-fill": "#fce7de",
+      "tag-orange-text": "#a13d12",
+      "tag-blue-fill": "#e3eaf6",
+      "tag-blue-text": "#1d3a6b",
+      "tag-grey-fill": "#ececee",
+      "tag-grey-text": "#3a3f4b",
+    },
     extend: {
-      colors: {
-        navy: {
-          900: "var(--navy-900)",
-          800: "var(--navy-800)",
-          700: "var(--navy-700)",
-        },
-        lime: {
-          DEFAULT: "var(--lime)",
-          hover: "var(--lime-hover)",
-        },
-        "off-white": "var(--off-white)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        secondary: "var(--muted-text)",
-      },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        serif: ["var(--font-serif)", "Iowan Old Style", "Georgia", "serif"],
+        sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      borderRadius: {
+        control: "8px",
+        card: "14px",
       },
       maxWidth: {
-        container: "1200px",
-      },
-      transitionTimingFunction: {
-        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "in-out-quart": "cubic-bezier(0.76, 0, 0.24, 1)",
+        page: "1160px",
       },
       boxShadow: {
-        lift: "0 24px 60px -28px rgba(7, 27, 54, 0.45), 0 8px 20px -12px rgba(7, 27, 54, 0.25)",
-        glow: "0 0 0 1px rgba(232, 255, 106, 0.55), 0 18px 50px -14px rgba(232, 255, 106, 0.45)",
-        frame: "0 40px 100px -40px rgba(7, 27, 54, 0.6), 0 20px 40px -30px rgba(7, 27, 54, 0.5)",
-      },
-      keyframes: {
-        marquee: {
-          to: { transform: "translate3d(-50%, 0, 0)" },
-        },
-      },
-      animation: {
-        marquee: "marquee 70s linear infinite",
+        frame: "0 1px 2px rgb(17 19 24 / 0.04), 0 12px 32px -12px rgb(17 19 24 / 0.14), 0 32px 64px -32px rgb(17 19 24 / 0.12)",
       },
     },
   },
