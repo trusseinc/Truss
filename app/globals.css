@@ -191,86 +191,56 @@ details[open] .faq-plus span:last-child {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Home hero phones (app/page.tsx). A tilted phone is about 2.2 times as tall as it is wide. From
-   640 px the hero is the screen under the nav and the phones take the room the text leaves: by the
-   screen height (svh) first, and never more than the stage below the text (container units), so both
-   phones, bottom edges included, fit with about 24 px to spare. On a phone the text comes first and
-   the first phone fits under it; the second sits a little lower.
+   Home hero devices (app/page.tsx): the iPhone and the web app. From 900 px they sit side by side and
+   both outer frames are exactly --device-h tall, sized from the screen height so the hero fits (or
+   nearly fits) the first screen, and never wider than the page. The phone is 2.0943 times as tall
+   as it is wide (.phone-body: a 9 : 19.5 screen plus 3.1% padding each side); the browser frame is
+   42 px of bar and borders plus a 16 : 10 screenshot. Under 900 px they stack, phone first.
+   They fade in once (opacity only); nothing slides.
    --------------------------------------------------------------------------------------------- */
-.hero-phone {
-  width: clamp(140px, calc((100svh - 500px) / 2.2), 190px);
+.hero-devices {
+  --device-h: min(clamp(260px, calc(100svh - 580px), 560px), calc((100vw - 40px) / 2.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  animation: devices-in 700ms ease-out both;
 }
-.hero-phone-second {
-  margin-top: clamp(12px, 2.5svh, 28px);
+.hero-device-phone {
+  width: clamp(220px, 62vw, 280px);
 }
-@media (min-width: 640px) {
-  .hero-stage {
-    container-type: size;
-  }
-  .hero-phone {
-    width: clamp(120px, calc((100cqh - 34px) / 2.2), 300px);
-  }
+.hero-device-web {
+  width: 100%;
+  max-width: 680px;
 }
-
-/* ---------------------------------------------------------------------------------------------
-   The hero cloud: three painted layers drifting slowly (about 40 s a loop), transform only.
-   --------------------------------------------------------------------------------------------- */
-.cloud-layer {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-@keyframes drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+@media (min-width: 900px) {
+  .hero-devices {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
   }
-  50% {
-    transform: translate3d(3%, -2%, 0) rotate(4deg) scale(1.05);
+  .hero-device-phone {
+    flex: none;
+    width: calc(var(--device-h) / 2.0943);
   }
-}
-@keyframes drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.02);
-  }
-  50% {
-    transform: translate3d(-4%, 3%, 0) rotate(-5deg) scale(0.97);
+  .hero-device-web {
+    flex: none;
+    width: calc((var(--device-h) - 42px) * 1.6 + 2px);
+    max-width: none;
   }
 }
-@keyframes drift-c {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+@keyframes devices-in {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(2%, 4%, 0) rotate(6deg);
-  }
-}
-.cloud-a {
-  animation: drift-a 40s ease-in-out infinite;
-}
-.cloud-b {
-  animation: drift-b 46s ease-in-out infinite;
-}
-.cloud-c {
-  animation: drift-c 38s ease-in-out infinite;
-}
-
-/* ---------------------------------------------------------------------------------------------
-   The hero phones' entrance. They are in the HTML as served; only while the motion script is about
-   to take over (scripting on, motion allowed, <html> not yet marked data-motion) are they held back,
-   and a CSS timer shows them after 3 s if the script never runs. Text is never held back.
-   --------------------------------------------------------------------------------------------- */
-@keyframes show-late {
   to {
     opacity: 1;
   }
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion]) [data-hero-phone] {
-    opacity: 0;
-    animation: show-late 1ms 3s forwards;
+@media (prefers-reduced-motion: reduce) {
+  .hero-devices {
+    animation: none;
   }
 }
 
@@ -357,10 +327,5 @@ details[open] .faq-plus span:last-child {
   }
   .snapshot:hover {
     transform: rotate(var(--tilt, 0deg));
-  }
-  .cloud-a,
-  .cloud-b,
-  .cloud-c {
-    animation: none;
   }
 }

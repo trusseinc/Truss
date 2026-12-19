@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { ButtonLink } from "@/components/Buttons";
-import { HeroCloud } from "@/components/HeroCloud";
 import { Phone } from "@/components/Phone";
 import { JsonLd } from "@/components/JsonLd";
 import { SUMMARY, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
@@ -111,10 +110,10 @@ export default function HomePage() {
     <>
       <JsonLd data={[softwareSchema(), faqSchema(FAQ, "/")]} />
       {/* 2. Hero */}
-      {/* The hero is exactly the screen under the sticky nav (from 640 px): the text, then both phones,
-          sized by globals.css (.hero-stage / .hero-phone) to the room the text leaves. */}
-      <section data-hero="" aria-labelledby="hero-title" className="relative flex flex-col overflow-x-clip sm:h-[calc(100svh-72px)] sm:min-h-[560px]">
-        <div className="mx-auto max-w-page px-5 pt-6 text-center sm:px-8 sm:pt-8">
+      {/* The text, then the iPhone and the web app side by side (stacked under 900 px). The two frames are
+          exactly the same height, sized by globals.css (.hero-devices) so the hero fits the first screen. */}
+      <section data-hero="" aria-labelledby="hero-title" className="px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
+        <div className="mx-auto max-w-page text-center">
           <h1 id="hero-title" className="display mx-auto max-w-[980px] text-[40px] sm:text-[52px] lg:text-[64px]">
             <span className="block">Sign. Get paid.</span>
             <span className="block">Keep the job moving.</span>
@@ -128,20 +127,22 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero-stage relative mx-auto mt-6 w-full max-w-[1100px] px-5 sm:flex-1">
-          <HeroCloud className="absolute -bottom-[6%] -left-[30%] -right-[30%] top-[-12%] sm:-left-[8%] sm:-right-[8%]" />
-          <div className="relative flex items-start justify-center">
-            <div data-hero-drift="left" data-speed="0.7" className="hero-phone relative z-10">
-              <div data-hero-phone="" data-tilt="-8" style={{ transform: "rotate(-8deg)" }}>
-                <Phone screen="home" priority sizes="(min-width: 640px) 300px, 190px" />
-              </div>
-            </div>
-            <div data-hero-drift="right" data-speed="1.2" className="hero-phone hero-phone-second relative -ml-[clamp(24px,4vw,56px)]">
-              <div data-hero-phone="" data-tilt="6" style={{ transform: "rotate(6deg)" }}>
-                <Phone screen="job" priority sizes="(min-width: 640px) 300px, 190px" />
-              </div>
-            </div>
-          </div>
+        <div className="hero-devices mt-10">
+          <figure className="hero-device-phone">
+            <Phone screen="home" priority sizes="(min-width: 900px) 270px, 280px" />
+            <DeviceLabel icon={PhoneIcon} title="iPhone" line="On the job site." />
+          </figure>
+          <figure className="hero-device-web">
+            <BrowserFrame
+              src="/screens/home.png"
+              width={2560}
+              height={1600}
+              priority
+              sizes="(min-width: 900px) 830px, 100vw"
+              alt="The Truss web app's Home screen: earnings of $7,525 for the last 30 days with a rising chart, $1,550 outstanding, nothing overdue, a document waiting for signature, and the Ask Truss panel."
+            />
+            <DeviceLabel icon={LaptopIcon} title="Web" line="At app.trusspayroll.com." />
+          </figure>
         </div>
       </section>
 
@@ -215,38 +216,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Phone and computer */}
-      <section aria-labelledby="devices-title" className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
-        <h2 id="devices-title" className={`${sectionTitle} mx-auto max-w-[900px]`}>Works on your phone.<br />Works on your computer.</h2>
-        <div className="mt-16 grid items-end gap-16 md:mt-20 md:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] md:gap-12">
-          <div>
-            <div className="mx-auto w-[clamp(200px,22vw,270px)]">
-              <Phone screen="home" sizes="(min-width: 1200px) 270px, (min-width: 768px) 22vw, 200px" />
-            </div>
-            <DevicePoints
-              icon={PhoneIcon}
-              title="iPhone"
-              points={["Create jobs, send documents and request payments from the job site.", "Sign with your saved signature in one tap."]}
-            />
-          </div>
-          <div>
-            <BrowserFrame
-              src="/screens/home.png"
-              width={2560}
-              height={1600}
-              sizes="(min-width: 1200px) 800px, (min-width: 768px) 66vw, 100vw"
-              alt="The Truss web app's Home screen: the company's earnings, what is outstanding and overdue, documents waiting for signature, and recent activity, with jobs and clients in the sidebar."
-            />
-            <DevicePoints
-              icon={LaptopIcon}
-              title="Web"
-              points={["The same account, jobs and documents at app.trusspayroll.com.", "Place signature fields on your own PDFs with a mouse."]}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Get set up */}
+      {/* 6. Get set up */}
       <section aria-labelledby="setup-title" className="bg-sidebar py-24 md:py-32">
         <div className="mx-auto grid max-w-page items-center gap-16 px-5 sm:px-8 md:grid-cols-2">
           <div>
@@ -280,7 +250,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Pricing teaser */}
+      {/* 7. Pricing teaser */}
       <section aria-labelledby="price-title" className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
         <div
           className="flex flex-col items-start justify-between gap-10 rounded-[32px] border border-border bg-white p-8 sm:p-12 md:flex-row md:items-end lg:p-16"
@@ -303,7 +273,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
+      {/* 8. FAQ */}
       <section aria-labelledby="faq-title" className="mx-auto max-w-[860px] px-5 pb-24 sm:px-8 md:pb-32">
         <h2 id="faq-title" className={sectionTitle}>Questions</h2>
         <div className="mt-12 border-t border-border">
@@ -322,7 +292,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. Closing */}
+      {/* 9. Closing */}
       <section aria-labelledby="closing-title" className="border-t border-border">
         <div className="mx-auto max-w-page px-5 py-28 text-center sm:px-8 md:py-40">
           <h2 id="closing-title" className="display mx-auto max-w-[900px] text-[30px] sm:text-[38px] lg:text-[44px]">Ready when your<br />next job is.</h2>
@@ -338,20 +308,14 @@ export default function HomePage() {
   );
 }
 
-function DevicePoints({ icon: Icon, title, points }: { icon: typeof PhoneIcon; title: string; points: readonly string[] }) {
+function DeviceLabel({ icon: Icon, title, line }: { icon: typeof PhoneIcon; title: string; line: string }) {
   return (
-    <div className="mt-10">
-      <h3 className="flex items-center gap-2 text-[15px] font-medium">
-        <Icon className="size-[18px]" strokeWidth={1.5} />
+    <figcaption className="mt-4 text-center">
+      <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-text-primary">
+        <Icon className="size-[16px]" strokeWidth={1.5} />
         {title}
-      </h3>
-      <ul className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-        {points.map((point) => (
-          <li key={point} className="text-[18px] leading-[1.55] text-text-muted">
-            {point}
-          </li>
-        ))}
-      </ul>
-    </div>
+      </span>
+      <span className="mt-0.5 block whitespace-nowrap text-[15px] leading-[1.4] text-text-muted">{line}</span>
+    </figcaption>
   );
 }
