@@ -91,14 +91,24 @@ export function MotionRoot() {
     }
     lenis?.scrollTo(0, { immediate: true });
 
-    const ctx = gsap.context(() => {
-      hero();
-      splits();
-      rises();
-      lines();
-      panels();
-    });
-    root.dataset.motion = "on";
+    // Motion must never take a page down: if setting it up throws (an engine without some feature,
+    // say), undo whatever was set and show the page as it is, without motion.
+    const ctx = gsap.context(() => {});
+    try {
+      ctx.add(() => {
+        hero();
+        splits();
+        rises();
+        lines();
+        panels();
+      });
+      root.dataset.motion = "on";
+    } catch (error) {
+      ctx.revert();
+      root.dataset.motion = "off";
+      console.warn("Motion is off on this page:", error);
+      return;
+    }
 
     // Measure again once the fonts and the images below have their final sizes.
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());

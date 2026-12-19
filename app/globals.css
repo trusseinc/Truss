@@ -265,46 +265,83 @@ details[open] .faq-plus span:last-child {
   html:not([data-motion]) [data-hero-phone],
   html:not([data-motion]) [data-hero-cloud],
   html:not([data-motion]) [data-split] .split-word,
-  html:not([data-motion]) [data-rise],
-  html:not([data-motion]) .photo-ring-flyer {
+  html:not([data-motion]) [data-rise] {
     opacity: 0;
     animation: show-late 1ms 3s forwards;
   }
 }
 
-/* Team ring (app/team/TeamRing.tsx): the finished ring, laid out by CSS alone. */
-.photo-ring {
-  --ring: min(calc(100svh - 330px), calc(100vw - 32px), 640px);
-  --pw: clamp(50px, calc(var(--ring) * 0.15), 100px);
-  --r: calc(var(--ring) / 2 - var(--pw) * 0.66);
+/* Team page (app/team/page.tsx): instant-photo cards of the founders. CSS only, so the page has no
+   animation script that could fail. On load the heading rises 24 px, then the cards drop 40 px from
+   above with a little extra rotation and settle into their tilt with a soft spring, 150 ms apart.
+   The drop is on .card-drop and the tilt and hover on .snapshot, so the two never fight. */
+.snapshot {
   position: relative;
-  width: var(--ring);
-  height: var(--ring);
-  min-width: 260px;
-  min-height: 260px;
-}
-.photo-ring-slot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--pw);
-  height: calc(var(--pw) * 1.2);
-  transform: translate(-50%, -50%) translate(calc(cos(var(--a)) * var(--r)), calc(sin(var(--a)) * var(--r)));
-}
-.photo-ring-flyer {
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-.instant-photo {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 7% 7% 24%;
-  background: #ffffff;
-  border-radius: 2px;
+  padding: 14px 14px 58px;
+  background: #fbfaf7;
+  border-radius: 3px;
   transform: rotate(var(--tilt, 0deg));
-  box-shadow: 0 1px 2px rgb(17 33 65 / 0.10), 0 10px 22px -8px rgb(17 33 65 / 0.32);
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 1px 1px rgb(17 19 24 / 0.06),
+    0 3px 8px -2px rgb(17 19 24 / 0.08),
+    0 18px 36px -14px rgb(17 19 24 / 0.3);
+}
+/* The larger hover shadow fades in on its own layer: opacity only. */
+.snapshot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 2px 4px rgb(17 19 24 / 0.06),
+    0 30px 60px -16px rgb(17 19 24 / 0.34);
+}
+.snapshot:hover {
+  transform: translateY(-6px) rotate(0deg);
+}
+.snapshot:hover::after {
+  opacity: 1;
+}
+/* Translucent beige masking tape across the top edge, with a fine paper grain and torn short ends. */
+.tape {
+  position: absolute;
+  z-index: 2;
+  top: -15px;
+  left: 50%;
+  width: 40%;
+  height: 32px;
+  transform: translateX(-50%) rotate(-3.5deg);
+  background-color: rgb(222 206 172 / 0.62);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.26 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 45%, rgb(120 100 60 / 0.06));
+  clip-path: polygon(0 6%, 3% 0, 6% 9%, 9% 2%, 91% 0, 94% 8%, 97% 1%, 100% 7%, 100% 93%, 97% 100%, 94% 92%, 91% 99%, 9% 100%, 6% 91%, 3% 98%, 0 94%);
+  filter: drop-shadow(0 1px 1px rgb(17 19 24 / 0.08));
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes card-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(var(--extra, 0deg));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
+  }
+  .card-drop {
+    animation: card-drop 500ms cubic-bezier(0.34, 1.45, 0.64, 1) var(--delay, 0ms) both;
+  }
 }
 
 /* Page changes crossfade (React's view transition), in 200 ms. */
@@ -326,6 +363,13 @@ details[open] .faq-plus span:last-child {
   .pill:active,
   .lift:hover {
     transform: none;
+  }
+  .snapshot,
+  .snapshot::after {
+    transition: none;
+  }
+  .snapshot:hover {
+    transform: rotate(var(--tilt, 0deg));
   }
   .cloud-a,
   .cloud-b,

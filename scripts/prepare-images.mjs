@@ -4,7 +4,7 @@
 // - public/brand/screens/*.png: the app screens cut out of the App Store screenshots (the screen area
 //   inside the drawn phone only, never the headline), with room added at the top for the status bar
 //   and at the bottom for the home indicator, so they fill a 19.5:9 phone screen.
-// - public/team/shiwaum.jpg, devan.jpg: the founders' photos.
+// - public/team/shiwaum.jpg, devan.jpg: the founders' photos; shiwaum-card.jpg, the Team page's 4:5 crop.
 // - public/hero/cloud-*.webp: the painted cloud behind the hero phones (blurred organic shapes with
 //   film grain), in three layers that drift separately.
 import sharp from "sharp";
@@ -73,6 +73,15 @@ async function team() {
   await sharp("assets-src/shiwaum-2026.png").flatten({ background: "#ffffff" }).jpeg({ quality: 86, mozjpeg: true }).toFile("public/team/shiwaum.jpg");
   await sharp("assets-src/Devan.png").flatten({ background: "#ffffff" }).jpeg({ quality: 86, mozjpeg: true }).toFile("public/team/devan.jpg");
   console.log("team/shiwaum.jpg, team/devan.jpg");
+
+  // The Team page's 4:5 instant-photo card of Shiwaum. The portrait has a lot of white above his
+  // head: the top of his hair is at y 410 of 1448 and his head is centred near x 582. This crop puts
+  // the top of the hair 8% below the top of the frame (410 - 0.08 * 1125 = 320).
+  await sharp("public/team/shiwaum.jpg")
+    .extract({ left: 132, top: 320, width: 900, height: 1125 })
+    .jpeg({ quality: 86, mozjpeg: true })
+    .toFile("public/team/shiwaum-card.jpg");
+  console.log("team/shiwaum-card.jpg", 900, 1125);
 }
 
 // ── The hero cloud ─────────────────────────────────────────────────────────────────────────────
