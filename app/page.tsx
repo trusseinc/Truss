@@ -119,7 +119,7 @@ export default function HomePage() {
             <span className="block">Sign. Get paid.</span>
             <span className="block">Keep the job moving.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[700px] text-[17px] leading-relaxed text-text-muted sm:text-[20px]">{DESCRIPTION}</p>
+          <p className="mx-auto mt-5 max-w-[700px] text-[18px] leading-[1.55] text-text-muted sm:text-[20px]">{DESCRIPTION}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href={APP_URL} size="lg">
               Get started
@@ -147,7 +147,7 @@ export default function HomePage() {
 
       {/* 3. Three small features, after the plain-language summary every page carries. */}
       <section aria-label="What Truss does" className="mx-auto max-w-page px-5 py-16 sm:px-8 md:py-20">
-        <p className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-relaxed text-text-primary sm:text-[21px]">
+        <p className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-[1.55] text-text-primary sm:text-[21px]">
           {SUMMARY}
         </p>
         <ul className="grid gap-12 border-t border-border pt-14 sm:grid-cols-3 sm:gap-10">
@@ -157,7 +157,7 @@ export default function HomePage() {
                 <feature.icon className="size-5" strokeWidth={1.5} />
               </span>
               <h2 className="display mt-5 text-[22px]">{feature.title}</h2>
-              <p className="mx-auto mt-2 max-w-[320px] text-[16px] leading-relaxed text-text-muted sm:mx-0">{feature.body}</p>
+              <p className="mx-auto mt-2 max-w-[320px] text-[18px] leading-[1.55] text-text-muted sm:mx-0">{feature.body}</p>
             </li>
           ))}
         </ul>
@@ -173,7 +173,7 @@ export default function HomePage() {
                 0{index + 1}
               </span>
               <h3 className="display mt-10 text-[32px]">{card.title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-text-muted">{card.body}</p>
+              <p className="mt-3 text-[18px] leading-[1.55] text-text-muted">{card.body}</p>
             </li>
           ))}
         </ul>
@@ -195,7 +195,7 @@ export default function HomePage() {
                   <div className={phoneFirst ? "md:order-2" : ""}>
                     <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-text-muted">{panel.eyebrow}</p>
                     <h3 id={`panel-${index}`} className="display mt-4 max-w-[460px] text-[28px] sm:text-[34px]">{panel.title}</h3>
-                    <p className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-text-muted">
+                    <p className="mt-5 max-w-[440px] text-[18px] leading-[1.55] text-text-muted">
                       {panel.body}
                     </p>
                     <a href={panel.more} aria-label={panel.moreLabel} className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-text-primary">
@@ -257,7 +257,7 @@ export default function HomePage() {
                 <li key={step.title} className="relative flex gap-6">
                   <span
                     aria-hidden="true"
-                    className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-control-border bg-sidebar text-[17px] font-semibold text-text-primary"
+                    className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-control-border bg-sidebar text-[17px] font-medium text-text-primary"
                   >
                     {index + 1}
                   </span>
@@ -266,7 +266,7 @@ export default function HomePage() {
                       <span className="sr-only">Step {index + 1}: </span>
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 max-w-[420px] text-[16px] leading-relaxed text-text-muted">{step.body}</p>
+                    <p className="mt-1.5 max-w-[420px] text-[18px] leading-[1.55] text-text-muted">{step.body}</p>
                   </div>
                 </li>
               ))}
@@ -316,7 +316,7 @@ export default function HomePage() {
                   <span className="absolute left-0 top-[7.5px] h-px w-4 rotate-90 bg-text-primary" />
                 </span>
               </summary>
-              <p className="max-w-[680px] pb-7 text-[16px] leading-relaxed text-text-muted sm:text-[17px]">{item.a}</p>
+              <p className="max-w-[680px] pb-7 text-[18px] leading-[1.55] text-text-muted">{item.a}</p>
             </details>
           ))}
         </div>
@@ -347,7 +347,7 @@ function DevicePoints({ icon: Icon, title, points }: { icon: typeof PhoneIcon; t
       </h3>
       <ul className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
         {points.map((point) => (
-          <li key={point} className="text-[16px] leading-relaxed text-text-muted">
+          <li key={point} className="text-[18px] leading-[1.55] text-text-muted">
             {point}
           </li>
         ))}

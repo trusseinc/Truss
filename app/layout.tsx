@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { BING_VERIFICATION, GSC_VERIFICATION, SITE_URL } from "@/lib/links";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
-// Figtree, the web app's font and weights, for everything: headings, text, buttons, the nav and the
-// Wordmark. Bundled when the site is built and served from this site (no request to Google).
-const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-figtree" });
+// Outfit for everything: headings 300, text 400, buttons and the nav 500. Bundled when the site is built
+// and served from this site (no request to Google). The logo is an image (brand/), not this font.
+const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-outfit" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,8 +39,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={figtree.variable}>
-      <body className="flex min-h-screen flex-col bg-bg font-sans text-[16px] text-text-primary">
+    <html lang="en" className={outfit.variable}>
+      <body className="flex min-h-screen flex-col bg-bg font-sans text-[18px] leading-[1.55] text-text-primary">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-on-ink"

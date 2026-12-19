@@ -37,12 +37,15 @@ html.lenis body {
   outline-offset: 3px;
 }
 
-/* Headings: Figtree bold, tight (the web app's font). */
-.display {
-  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+/* Headings: Outfit light. In the components layer so a colour utility (the step numbers) still wins. */
+@layer components {
+  .display {
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: #111318;
+  }
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -165,7 +168,7 @@ details[open] .faq-plus span:last-child {
   align-items: center;
   justify-content: space-between;
   font-size: 4.1cqw;
-  font-weight: 600;
+  font-weight: 500;
   color: #111318;
   z-index: 1;
 }

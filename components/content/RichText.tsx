@@ -16,7 +16,7 @@ export function RichText({ text }: { text: string }): ReactNode {
     if (index > last) out.push(text.slice(last, index));
     const [, label, href, bold] = match;
     if (bold) {
-      out.push(<strong key={key++} className="font-semibold text-text-primary">{bold}</strong>);
+      out.push(<strong key={key++} className="font-medium text-text-primary">{bold}</strong>);
     } else if (href.startsWith("/") || href.startsWith("#")) {
       out.push(<Link key={key++} href={href} className={linkClass}>{label}</Link>);
     } else {

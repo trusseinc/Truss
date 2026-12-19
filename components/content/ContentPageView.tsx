@@ -12,7 +12,7 @@ import { APP_URL } from "@/lib/links";
 import { PLANS } from "@/lib/plans";
 import { SUMMARY, articleSchema, breadcrumbSchema, faqSchema, softwareSchema } from "@/lib/seo";
 
-const prose = "text-[17px] leading-[1.75] text-text-primary sm:text-[18px]";
+const prose = "text-[18px] leading-[1.55] text-text-primary";
 
 function Shot({ screen, priority, tilt = 0 }: { screen: Screenshot; priority?: boolean; tilt?: number }) {
   if (isWebScreen(screen)) {
@@ -44,7 +44,7 @@ function BlockView({ block }: { block: Block }) {
         </p>
       );
     case "h3":
-      return <h3 className="pt-4 text-[21px] font-semibold tracking-[-0.01em] text-text-primary sm:text-[22px]">{block.text}</h3>;
+      return <h3 className="pt-4 text-[21px] font-medium tracking-[-0.01em] text-text-primary sm:text-[22px]">{block.text}</h3>;
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
@@ -72,7 +72,7 @@ function BlockView({ block }: { block: Block }) {
             <thead>
               <tr className="border-b border-border">
                 {block.head.map((cell, index) => (
-                  <th key={`${cell}-${index}`} scope="col" className="px-6 py-4 font-semibold text-text-primary">
+                  <th key={`${cell}-${index}`} scope="col" className="px-6 py-4 font-medium text-text-primary">
                     {cell}
                   </th>
                 ))}
@@ -87,7 +87,7 @@ function BlockView({ block }: { block: Block }) {
                         <RichText text={cell} />
                       </th>
                     ) : (
-                      <td key={cellIndex} className="px-6 py-4 align-top leading-relaxed text-text-primary">
+                      <td key={cellIndex} className="px-6 py-4 align-top leading-[1.55] text-text-primary">
                         <RichText text={cell} />
                       </td>
                     ),
@@ -101,8 +101,8 @@ function BlockView({ block }: { block: Block }) {
     case "note":
       return (
         <aside className="rounded-card border border-border bg-sidebar px-6 py-5">
-          {block.title && <p className="text-[15px] font-semibold text-text-primary">{block.title}</p>}
-          <p className="mt-1 text-[16px] leading-relaxed text-text-primary">
+          {block.title && <p className="text-[15px] font-medium text-text-primary">{block.title}</p>}
+          <p className="mt-1 text-[18px] leading-[1.55] text-text-primary">
             <RichText text={block.text} />
           </p>
         </aside>
@@ -159,7 +159,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
                 {page.eyebrow}
               </p>
               <h1 id="page-title" className="display mt-6 text-[40px] sm:text-[52px] lg:text-[64px]">{page.h1}</h1>
-              <p className="mt-6 text-[19px] leading-relaxed text-text-muted sm:text-[21px]">
+              <p className="mt-6 text-[19px] leading-[1.55] text-text-muted sm:text-[21px]">
                 {page.intro}
               </p>
               <div className={`mt-8 flex flex-wrap items-center gap-4 ${web ? "justify-center" : ""}`}>
@@ -171,7 +171,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
                 </Link>
               </div>
               {/* The plain-language summary every page carries, near the top. */}
-              <p className={`mt-8 max-w-[620px] border-l-2 border-accent pl-4 text-[15px] leading-relaxed text-text-muted ${web ? "mx-auto text-left" : ""}`}>
+              <p className={`mt-8 max-w-[620px] border-l-2 border-accent pl-4 text-[15px] leading-[1.55] text-text-muted ${web ? "mx-auto text-left" : ""}`}>
                 {SUMMARY}
               </p>
             </div>
@@ -188,7 +188,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
         <section aria-label="In short" className="mx-auto max-w-[800px] px-5 pb-16 sm:px-8">
           <div className="rounded-card border border-border bg-white px-7 py-6 shadow-card">
             <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-accent-text">In short</p>
-            <p className="mt-2 text-[18px] leading-relaxed text-text-primary">
+            <p className="mt-2 text-[18px] leading-[1.55] text-text-primary">
               <RichText text={page.summary} />
             </p>
           </div>
@@ -204,8 +204,8 @@ export function ContentPageView({ page }: { page: ContentPage }) {
               {page.steps.map((step, index) => (
                 <li key={step.title} className="lift rounded-card border border-border bg-white p-7">
                   <span className="display text-[30px] text-accent-text">{index + 1}</span>
-                  <h3 className="mt-4 text-[19px] font-semibold tracking-[-0.01em]">{step.title}</h3>
-                  <p className="mt-2 text-[16px] leading-relaxed text-text-muted">
+                  <h3 className="mt-4 text-[19px] font-medium tracking-[-0.01em]">{step.title}</h3>
+                  <p className="mt-2 text-[18px] leading-[1.55] text-text-muted">
                     <RichText text={step.text} />
                   </p>
                 </li>
@@ -244,7 +244,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
                   <span className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-ink" />
                 </span>
               </summary>
-              <p className="pb-7 pr-10 text-[17px] leading-relaxed text-text-muted">
+              <p className="pb-7 pr-10 text-[18px] leading-[1.55] text-text-muted">
                 <RichText text={item.a} />
               </p>
             </details>
@@ -262,8 +262,8 @@ export function ContentPageView({ page }: { page: ContentPage }) {
                 <li key={item.path}>
                   <Link href={item.path} className="lift group flex h-full flex-col rounded-card border border-border bg-white p-7">
                     <span className="text-[13px] font-medium uppercase tracking-[0.08em] text-text-muted">{kindLabel(item)}</span>
-                    <span className="mt-3 text-[20px] font-semibold tracking-[-0.01em] text-text-primary">{item.navLabel}</span>
-                    <span className="mt-2 flex-1 text-[15px] leading-relaxed text-text-muted">{item.blurb}</span>
+                    <span className="mt-3 text-[20px] font-medium tracking-[-0.01em] text-text-primary">{item.navLabel}</span>
+                    <span className="mt-2 flex-1 text-[15px] leading-[1.55] text-text-muted">{item.blurb}</span>
                     <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-text-primary">
                       Read more <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>

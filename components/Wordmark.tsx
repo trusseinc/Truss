@@ -1,16 +1,14 @@
 /**
- * The Truss wordmark, as in the web app (src/components/shell/Brand.tsx): the app icon (the same SVG as
- * the browser tab's icon, app/icon.svg), then "Truss" in Figtree 500, -0.02em, 8 apart.
+ * The Truss logo: the master file from brand/ (the app icon, then "truss" in Manrope ExtraBold as
+ * outlines), served from public/brand. The links around it carry the name ("Truss home").
  */
 export function Wordmark({ size = "md" }: { size?: "md" | "sm" }) {
-  const icon = size === "md" ? 26 : 22;
+  const height = size === "md" ? 26 : 22;
   return (
-    <span className="inline-flex items-center gap-2">
-      {/* eslint-disable-next-line @next/next/no-img-element -- a 26 px SVG needs no image optimisation */}
-      <img src="/icon.svg" alt="" aria-hidden="true" width={icon} height={icon} className="shrink-0" />
-      <span className={`${size === "md" ? "text-[22px]" : "text-[19px]"} font-medium leading-none tracking-[-0.02em] text-wordmark`}>
-        Truss
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- a small SVG needs no image optimisation
+    <img src="/brand/truss-logo.svg" alt="" aria-hidden="true" height={height} width={Math.round(height * LOGO_RATIO)} className="block shrink-0" />
   );
 }
+
+/** Width over height of brand/truss-logo.svg (its viewBox). */
+export const LOGO_RATIO = 459.45 / 102.32;

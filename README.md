@@ -26,7 +26,7 @@ npm run build
 | `app/icon.svg`, `favicon.ico`, `icon1.png`, `apple-icon.png` | The same icon files as the web app (`icon1.png` is its `icon.png`: Next 14 serves only one of two icons with the same name). |
 | `*/opengraph-image.tsx`, `lib/og.tsx` | The share image of each page: the Wordmark on navy, drawn at build time. |
 
-The design tokens (colours, radii, Figtree) are the web app's, in `tailwind.config.ts`. Light mode only.
+The design tokens (colours, radii) are the web app's, in `tailwind.config.ts`; the font is Outfit (`app/layout.tsx`) and the logo comes from `brand/` (see `brand/README.md`). Light mode only.
 
 ## Settings
 

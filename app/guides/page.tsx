@@ -33,11 +33,11 @@ export default function GuidesIndex() {
       <section aria-labelledby="guides-title" className="mx-auto max-w-page px-5 pb-28 pt-16 sm:px-8 sm:pt-24">
         <div className="mx-auto max-w-[820px] text-center">
           <h1 id="guides-title" className="display text-[40px] sm:text-[52px] lg:text-[64px]">Guides for contractors</h1>
-          <p className="mt-6 text-[19px] leading-relaxed text-text-muted sm:text-[21px]">
+          <p className="mt-6 text-[19px] leading-[1.55] text-text-muted sm:text-[21px]">
             Plain answers to the paperwork questions that come up on every job: change orders, contracts, invoices, deposits,
             payment terms and whether an e-signature holds up.
           </p>
-          <p className="mx-auto mt-8 max-w-[620px] border-l-2 border-accent pl-4 text-left text-[15px] leading-relaxed text-text-muted">
+          <p className="mx-auto mt-8 max-w-[620px] border-l-2 border-accent pl-4 text-left text-[15px] leading-[1.55] text-text-muted">
             {SUMMARY}
           </p>
         </div>
@@ -45,8 +45,8 @@ export default function GuidesIndex() {
           {guides.map((guide) => (
             <li key={guide.path}>
               <Link href={guide.path} className="lift group flex h-full flex-col rounded-card border border-border bg-white p-8">
-                <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-text-primary">{guide.h1}</h2>
-                <p className="mt-3 flex-1 text-[16px] leading-relaxed text-text-muted">{guide.blurb}</p>
+                <h2 className="text-[22px] font-medium tracking-[-0.01em] text-text-primary">{guide.h1}</h2>
+                <p className="mt-3 flex-1 text-[18px] leading-[1.55] text-text-muted">{guide.blurb}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-text-primary">
                   Read the guide <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>

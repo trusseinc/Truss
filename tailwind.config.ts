@@ -25,12 +25,12 @@ const config: Config = {
       // Truss orange: fills, dots and lines only; #C2531E where orange must be text (4.6:1 on white).
       accent: "#e8662a",
       "accent-text": "#c2531e",
-      /** The Wordmark keeps the web app's ink exactly. */
+      /** Headings and the logo's word: the web app's ink. */
       wordmark: "#111318",
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
         control: "8px",

@@ -71,15 +71,15 @@ export default function PricingPage() {
       <section className="mx-auto max-w-page px-5 pb-24 pt-12 sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-[720px] text-center">
           <h1 className="display text-[40px] sm:text-[52px] lg:text-[64px]">Pricing</h1>
-          <p className="mt-5 text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
+          <p className="mt-5 text-[18px] leading-[1.55] text-text-muted sm:text-[20px]">
             Start free. Pro and Business add unlimited documents, change orders, teammates and your public profile page.
           </p>
-          <p className="mx-auto mt-6 max-w-[620px] text-[15px] leading-relaxed text-text-muted">
+          <p className="mx-auto mt-6 max-w-[620px] text-[15px] leading-[1.55] text-text-muted">
             {SUMMARY}
           </p>
         </div>
         <PlanCards />
-        <p className="mx-auto mt-10 max-w-[720px] text-center text-[15px] leading-relaxed text-text-muted">
+        <p className="mx-auto mt-10 max-w-[720px] text-center text-[15px] leading-[1.55] text-text-muted">
           Card and bank payments carry the {PLATFORM_FEE_PERCENT}% Truss fee on every plan, plus Stripe&rsquo;s own
           processing fees. Prices are in US dollars, without sales tax.
         </p>
@@ -97,7 +97,7 @@ export default function PricingPage() {
                     <span className="sr-only">Feature</span>
                   </th>
                   {COLUMNS.map((column) => (
-                    <th key={column} scope="col" className="px-6 py-5 text-[18px] font-semibold">
+                    <th key={column} scope="col" className="px-6 py-5 text-[18px] font-medium">
                       {column}
                     </th>
                   ))}
@@ -142,7 +142,7 @@ export default function PricingPage() {
                     <span className="absolute left-0 top-[7.5px] h-px w-4 rotate-90 bg-text-primary" />
                   </span>
                 </summary>
-                <p className="max-w-[680px] pb-7 text-[16px] leading-relaxed text-text-muted sm:text-[17px]">{item.a}</p>
+                <p className="max-w-[680px] pb-7 text-[18px] leading-[1.55] text-text-muted">{item.a}</p>
               </details>
             ))}
           </div>

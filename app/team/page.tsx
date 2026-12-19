@@ -64,7 +64,7 @@ export default function TeamPage() {
         <p className="mt-6 text-[18px] text-text-muted sm:text-[20px]">
           The founders of Truss.
         </p>
-        <p className="mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-text-muted">
+        <p className="mx-auto mt-4 max-w-[600px] text-[15px] leading-[1.55] text-text-muted">
           {SUMMARY}
         </p>
         <div className="mt-8">
@@ -97,11 +97,11 @@ export default function TeamPage() {
             </div>
 
             <div className="mt-8 px-1 text-left">
-              <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-wordmark">{person.name}</h2>
+              <h2 className="text-[22px] font-medium tracking-[-0.01em] text-wordmark">{person.name}</h2>
               <p className="mt-0.5 text-[15px] text-text-muted">{person.title}</p>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {person.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-[16px] leading-relaxed text-text-primary">
+                  <li key={point} className="flex gap-3 text-[18px] leading-[1.55] text-text-primary">
                     <span aria-hidden="true" className="mt-[11px] size-1.5 shrink-0 rounded-full bg-accent" />
                     {point}
                   </li>
