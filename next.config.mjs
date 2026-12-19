@@ -24,6 +24,8 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 for the app screenshots (Phone, BrowserFrame): their small text stays sharp.
+    qualities: [75, 90],
   },
   async headers() {
     return [

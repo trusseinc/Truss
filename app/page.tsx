@@ -129,7 +129,7 @@ export default function HomePage() {
 
         <div className="hero-devices mt-10">
           <figure className="hero-device-phone">
-            <Phone screen="home" priority sizes="(min-width: 900px) 270px, 280px" />
+            <Phone screen="home" priority sizes="(min-width: 900px) 280px, min(86vw, 376px)" />
             <DeviceLabel icon={PhoneIcon} title="iPhone" line="On the job site." />
           </figure>
           <figure className="hero-device-web">
@@ -138,7 +138,7 @@ export default function HomePage() {
               width={2560}
               height={1600}
               priority
-              sizes="(min-width: 900px) 830px, 100vw"
+              sizes="(min-width: 900px) 916px, 92vw"
               alt="The Truss web app's Home screen: earnings of $7,525 for the last 30 days with a rising chart, $1,550 outstanding, nothing overdue, a document waiting for signature, and the Ask Truss panel."
             />
             <DeviceLabel icon={LaptopIcon} title="Web" line="At app.trusspayroll.com." />

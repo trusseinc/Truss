@@ -69,7 +69,7 @@ export function Phone({
       <div className="phone-body">
         <div className="phone-screen">
           <div className="absolute inset-0">
-            <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover object-top" />
+            <Image src={src} alt={alt} fill priority={priority} sizes={sizes} quality={90} className="object-cover object-top" />
           </div>
           <div className="phone-status" aria-hidden="true">
             <span className="tabular-nums">9:41</span>

@@ -29,7 +29,7 @@ export function BrowserFrame({
         </span>
         <span className="hidden w-[54px] sm:block" />
       </div>
-      <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} className="block h-auto w-full" />
+      <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} quality={90} className="block h-auto w-full" />
     </figure>
   );
 }

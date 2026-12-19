@@ -191,15 +191,17 @@ details[open] .faq-plus span:last-child {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Home hero devices (app/page.tsx): the iPhone and the web app. From 900 px they sit side by side and
-   both outer frames are exactly --device-h tall, sized from the screen height so the hero fits (or
-   nearly fits) the first screen, and never wider than the page. The phone is 2.0943 times as tall
-   as it is wide (.phone-body: a 9 : 19.5 screen plus 3.1% padding each side); the browser frame is
-   42 px of bar and borders plus a 16 : 10 screenshot. Under 900 px they stack, phone first.
+   Home hero devices (app/page.tsx): the iPhone and the web app. From 900 px they sit side by side,
+   32 px apart, and the pair spans 77.78% of the screen (1120 px at 1440) up to 1240 px. The browser
+   frame's width follows from that, and both outer frames are exactly --device-h tall: the browser
+   frame is 42 px of bar and borders plus a 16 : 10 screenshot, and the phone is 2.0943 times as tall
+   as it is wide (.phone-body: a 9 : 19.5 screen plus 3.1% padding each side), so the pair is
+   1.29838 x the browser's width + 51.46 px. Under 900 px they stack, phone first, up to 92% wide.
    They fade in once (opacity only); nothing slides.
    --------------------------------------------------------------------------------------------- */
 .hero-devices {
-  --device-h: min(clamp(260px, calc(100svh - 580px), 560px), calc((100vw - 40px) / 2.08));
+  --web-w: clamp(480px, calc((min(77.78vw, 1240px) - 51.46px) / 1.29838), 915.4px);
+  --device-h: calc(42px + (var(--web-w) - 2px) / 1.6);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -207,11 +209,11 @@ details[open] .faq-plus span:last-child {
   animation: devices-in 700ms ease-out both;
 }
 .hero-device-phone {
-  width: clamp(220px, 62vw, 280px);
+  width: min(92vw, 400px);
 }
 .hero-device-web {
-  width: 100%;
-  max-width: 680px;
+  width: 92vw;
+  max-width: 820px;
 }
 @media (min-width: 900px) {
   .hero-devices {
@@ -226,7 +228,7 @@ details[open] .faq-plus span:last-child {
   }
   .hero-device-web {
     flex: none;
-    width: calc((var(--device-h) - 42px) * 1.6 + 2px);
+    width: var(--web-w);
     max-width: none;
   }
 }
