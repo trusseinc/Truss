@@ -1,14 +1,12 @@
 import Link from "next/link";
 
-const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold " +
-  "transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100";
-const sizes = { md: "h-10 px-4 text-[15px]", lg: "h-12 px-5 text-[16px]" } as const;
+const base = "pill inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium";
+const sizes = { md: "h-11 px-6 text-[15px]", lg: "h-[52px] px-8 text-[16px]" } as const;
 const kinds = {
-  primary: "bg-ink text-on-ink hover:bg-[#2a2d35]",
-  secondary: "border border-control-border bg-white text-text-primary hover:bg-sidebar",
-  /** White with navy text, for the navy call-to-action band. */
-  inverse: "bg-white text-brand hover:bg-brand-tint focus-visible:outline-white",
+  /** Navy with white text; darker on hover. */
+  primary: "bg-ink text-on-ink hover:bg-ink-hover",
+  /** White with a hairline border. */
+  secondary: "border border-control-border bg-white text-text-primary hover:border-text-muted",
 } as const;
 
 type Props = {
@@ -19,7 +17,7 @@ type Props = {
   className?: string;
 };
 
-/** A link drawn as a button: primary #111318 with white text, secondary white with a #E2E2E5 border, inverse white on navy. Presses down to 98 %. */
+/** A link drawn as a pill button. Grows to 102 % and darkens on hover, presses to 98 % (globals.css .pill). */
 export function ButtonLink({ href, children, kind = "primary", size = "md", className = "" }: Props) {
   const classes = `${base} ${sizes[size]} ${kinds[kind]} ${className}`;
   if (href.startsWith("/")) {

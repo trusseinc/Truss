@@ -15,10 +15,10 @@ export function PlanCards() {
     <div className="mt-10">
       <div className="flex justify-center">
         {/* Two equal halves, so the white pill only slides (transform) between them. */}
-        <div role="group" aria-label="Billing period" className="relative inline-grid grid-cols-2 rounded-control bg-soft p-1">
+        <div role="group" aria-label="Billing period" className="relative inline-grid grid-cols-2 rounded-full border border-border bg-white p-1">
           <span
             aria-hidden="true"
-            className="absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-[6px] bg-white shadow-[0_1px_2px_rgb(17_19_24/0.08)] transition-transform duration-300 motion-reduce:transition-none"
+            className="absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-full bg-ink transition-transform duration-300 motion-reduce:transition-none"
             style={{ transform: interval === "yearly" ? "translateX(100%)" : "none", transitionTimingFunction: EASE_OUT }}
           />
           {(["monthly", "yearly"] as const).map((value) => (
@@ -27,8 +27,8 @@ export function PlanCards() {
               type="button"
               aria-pressed={interval === value}
               onClick={() => setBilling(value)}
-              className={`relative h-9 rounded-[6px] px-4 text-[15px] transition-colors duration-150 ${
-                interval === value ? "font-semibold text-text-primary" : "text-text-muted hover:text-text-primary"
+              className={`relative h-10 rounded-full px-5 text-[15px] transition-colors duration-200 ${
+                interval === value ? "font-medium text-on-ink" : "text-text-muted hover:text-text-primary"
               }`}
             >
               {value === "monthly" ? "Monthly" : `Yearly, save ${YEARLY_DISCOUNT_PERCENT}%`}
@@ -37,8 +37,8 @@ export function PlanCards() {
         </div>
       </div>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <li>
+      <ul data-stagger="" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <li data-rise="">
           <Card title="Free" amount="$0" cadence="forever" note={null} button="Get started free">
             <Feature>1 user</Feature>
             <Feature>{PLANS.free.documentsPerMonth} documents a month</Feature>
@@ -46,7 +46,7 @@ export function PlanCards() {
             <Feature>Card and bank payments at the {PLATFORM_FEE_PERCENT}% fee</Feature>
           </Card>
         </li>
-        <li>
+        <li data-rise="">
           <PaidCard plan={PLANS.pro} interval={interval} featured>
             <Feature>Up to {PLANS.pro.maxMembers} users</Feature>
             <Feature>Unlimited documents</Feature>
@@ -54,14 +54,14 @@ export function PlanCards() {
             <Feature>Public profile page</Feature>
           </PaidCard>
         </li>
-        <li>
+        <li data-rise="">
           <PaidCard plan={PLANS.business} interval={interval}>
             <Feature>Up to {PLANS.business.maxMembers} users</Feature>
             <Feature>Everything in Pro</Feature>
             <Feature>Built for crews and office staff</Feature>
           </PaidCard>
         </li>
-        <li>
+        <li data-rise="">
           <Card title="Enterprise" amount="Contact us" cadence={null} note="Priced for your team." button="Contact us" href={ENTERPRISE_MAILTO}>
             <Feature>More than {ENTERPRISE_ABOVE} users</Feature>
             <Feature>Everything in Business</Feature>
@@ -117,23 +117,21 @@ function Card({
   return (
     <section
       aria-label={`${title} plan`}
-      className={`lift flex h-full flex-col rounded-card p-6 ${
-        featured ? "border-[1.5px] border-brand bg-[linear-gradient(to_bottom,#eef1f7,#ffffff_132px)]" : "border border-border bg-white"
-      }`}
+      className={`lift flex h-full flex-col rounded-card bg-white p-7 ${featured ? "border-[1.5px] border-brand" : "border border-border"}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[18px] font-semibold">{title}</h2>
-        {featured && <span className="rounded-full bg-accent px-2.5 py-0.5 text-[13px] font-semibold text-ink">Most popular</span>}
+        <h2 className="display text-[32px]">{title}</h2>
+        {featured && <span className="rounded-full bg-accent px-3 py-1 text-[13px] font-medium text-ink">Recommended</span>}
       </div>
       <p className="mt-4 flex items-baseline gap-1">
-        <span className="text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{amount}</span>
+        <span className="text-[36px] font-medium leading-none tracking-[-0.02em] tabular-nums">{amount}</span>
         {cadence && <span className="text-[15px] text-text-muted">{cadence}</span>}
       </p>
       <p className="mt-3 min-h-[88px] text-[14px] leading-snug text-text-muted">
         {note}
         {trial && <span className="mt-1 block font-medium text-text-primary">{trial}</span>}
       </p>
-      <ButtonLink href={href} kind={featured ? "primary" : "secondary"} className="mt-5 w-full">
+      <ButtonLink href={href} kind={featured ? "primary" : "secondary"} className="mt-6 w-full">
         {button}
       </ButtonLink>
       <ul className="mt-6 flex flex-col gap-2.5 border-t border-border pt-5 text-[15px]">{children}</ul>

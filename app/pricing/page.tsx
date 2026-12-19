@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PlanCards } from "./PlanCards";
-import { CheckIcon, ChevronDownIcon, DashIcon } from "@/components/Icons";
+import { CheckIcon, DashIcon } from "@/components/Icons";
 import { ButtonLink } from "@/components/Buttons";
-import { Reveal } from "@/components/Reveal";
+import { Split } from "@/components/Split";
 import { APP_URL, CONTACT_EMAIL, TERMS_URL } from "@/lib/links";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
 
@@ -62,35 +62,33 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function PricingPage() {
   return (
     <>
-      <section className="mx-auto max-w-page px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
-        <div className="mx-auto max-w-[680px] text-center">
-          <h1 className="text-[38px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[52px]">Pricing</h1>
-          <p className="mt-4 text-[17px] leading-relaxed text-text-muted sm:text-[19px]">
+      <section className="mx-auto max-w-page px-5 pb-24 pt-12 sm:px-8 sm:pt-20">
+        <div className="mx-auto max-w-[720px] text-center">
+          <Split as="h1" text="Pricing" className="display text-[64px] sm:text-[96px]" />
+          <p data-rise="" className="mt-5 text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
             Start free. Pro and Business add unlimited documents, change orders, teammates and your public profile page.
           </p>
         </div>
         <PlanCards />
-        <p className="mx-auto mt-8 max-w-[720px] text-center text-[15px] leading-relaxed text-text-muted">
+        <p className="mx-auto mt-10 max-w-[720px] text-center text-[15px] leading-relaxed text-text-muted">
           Card and bank payments carry the {PLATFORM_FEE_PERCENT}% Truss fee on every plan, plus Stripe&rsquo;s own
           processing fees. Prices are in US dollars, without sales tax.
         </p>
       </section>
 
       <section aria-labelledby="compare-title" className="bg-sidebar">
-        <Reveal className="mx-auto max-w-page px-5 py-20 sm:px-8">
-          <h2 id="compare-title" className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">
-            Compare plans
-          </h2>
-          <div className="mt-8 overflow-x-auto rounded-card border border-border bg-white">
+        <div className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
+          <Split id="compare-title" text="Compare plans" className="display text-center text-[44px] sm:text-[60px] lg:text-[72px]" />
+          <div data-rise="" className="relative mt-14 overflow-x-auto rounded-card border border-border bg-white">
             <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
               <caption className="sr-only">What each plan includes</caption>
               <thead>
-                <tr className="bg-sidebar">
-                  <th scope="col" className="px-5 py-4 font-medium text-text-muted">
+                <tr>
+                  <th scope="col" className="px-6 py-5 font-medium text-text-muted">
                     <span className="sr-only">Feature</span>
                   </th>
                   {COLUMNS.map((column) => (
-                    <th key={column} scope="col" className="px-5 py-4 font-semibold">
+                    <th key={column} scope="col" className="px-6 py-5 font-serif text-[22px] font-normal">
                       {column}
                     </th>
                   ))}
@@ -99,11 +97,11 @@ export default function PricingPage() {
               <tbody>
                 {ROWS.map((row) => (
                   <tr key={row.label} className="border-t border-border">
-                    <th scope="row" className="px-5 py-4 font-medium">
+                    <th scope="row" className="px-6 py-4 font-medium">
                       {row.label}
                     </th>
                     {row.cells.map((cell, index) => (
-                      <td key={COLUMNS[index]} className="px-5 py-4 text-text-primary">
+                      <td key={COLUMNS[index]} className="px-6 py-4 text-text-primary">
                         <CellValue value={cell} />
                       </td>
                     ))}
@@ -112,45 +110,46 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-[14px] text-text-muted">
+          <p className="mt-5 text-center text-[14px] text-text-muted">
             Invoices are unlimited on every plan. Enterprise is priced by agreement:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="link-hover text-link">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="link-slide text-text-primary">
               {CONTACT_EMAIL}
             </a>
             .
           </p>
-        </Reveal>
+        </div>
       </section>
 
       <section aria-labelledby="faq-title">
-        <Reveal className="mx-auto max-w-[800px] px-5 py-20 sm:px-8">
-          <h2 id="faq-title" className="text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px]">
-            Questions
-          </h2>
-          <div className="mt-8 divide-y divide-border rounded-card border border-border bg-white">
+        <div className="mx-auto max-w-[860px] px-5 py-24 sm:px-8 md:py-32">
+          <Split id="faq-title" text="Questions" className="display text-center text-[44px] sm:text-[60px] lg:text-[72px]" />
+          <div data-stagger="" className="mt-12 border-t border-border">
             {FAQ.map((item) => (
-              <details key={item.q} className="group">
-                <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-card px-5 py-4 text-[16px] font-semibold">
+              <details key={item.q} data-rise="" className="border-b border-border">
+                <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[18px] font-medium sm:text-[20px]">
                   {item.q}
-                  <ChevronDownIcon className="faq-chevron size-5 shrink-0 text-text-muted transition-transform" />
+                  <span aria-hidden="true" className="faq-plus relative size-4 shrink-0">
+                    <span className="absolute left-0 top-[7.5px] h-px w-4 bg-text-primary" />
+                    <span className="absolute left-0 top-[7.5px] h-px w-4 rotate-90 bg-text-primary" />
+                  </span>
                 </summary>
-                <p className="px-5 pb-5 text-[16px] leading-relaxed text-text-muted">{item.a}</p>
+                <p className="max-w-[680px] pb-7 text-[16px] leading-relaxed text-text-muted sm:text-[17px]">{item.a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-6 text-[14px] text-text-muted">
+          <p className="mt-8 text-[14px] text-text-muted">
             The full rules are in the{" "}
-            <a href={TERMS_URL} className="link-hover text-link">
+            <a href={TERMS_URL} className="link-slide text-text-primary">
               Terms of Service
             </a>
             .
           </p>
-          <div className="mt-10">
+          <div data-rise="" className="mt-12 flex justify-center">
             <ButtonLink href={APP_URL} size="lg">
               Get started free
             </ButtonLink>
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );

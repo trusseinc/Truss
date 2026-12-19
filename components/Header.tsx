@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { ButtonLink } from "@/components/Buttons";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { APP_URL, TABS } from "@/lib/links";
 
-/** Sticky white header: Wordmark, the three tabs in the centre, Log in and Get started. A menu under 768 px. */
+/**
+ * The bar across the top: the Wordmark on the left, Home, Pricing and Team in the centre, Log in and
+ * a Get started pill on the right; a menu under 768 px. It is the page's own warm colour, with a
+ * hairline once the page has scrolled.
+ */
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -16,19 +20,22 @@ export function Header() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const setOpen = (value: boolean) => setOpenOn(value ? pathname : null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the menu on Escape.
+  // Escape closes the menu and gives focus back to its button.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenOn(null);
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      toggleRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -38,14 +45,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* The light blurred background and the bottom border fade in once the page scrolls. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 -z-10 border-b border-border bg-white/80 backdrop-blur-md transition-opacity duration-200 ${
-          scrolled || open ? "opacity-100" : "opacity-0"
+        className={`absolute inset-0 -z-10 border-b bg-bg transition-[border-color] duration-300 ${
+          scrolled || open ? "border-border" : "border-transparent"
         }`}
       />
-      <div className="mx-auto flex h-16 max-w-page items-center px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-page items-center px-5 sm:px-8">
         <div className="flex flex-1 basis-0 items-center">
           <Link href="/" aria-label="Truss home" className="rounded-control">
             <Wordmark />
@@ -53,15 +59,13 @@ export function Header() {
         </div>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-8">
             {TABS.map((tab) => (
               <li key={tab.href}>
                 <Link
                   href={tab.href}
                   aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`link-hover rounded-control px-3 py-2 text-[15px] ${
-                    isActive(tab.href) ? "font-semibold text-text-primary" : "text-text-muted hover:text-text-primary"
-                  }`}
+                  className={`link-slide text-[15px] ${isActive(tab.href) ? "font-medium text-text-primary" : "text-text-muted hover:text-text-primary"}`}
                 >
                   {tab.label}
                 </Link>
@@ -70,16 +74,17 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex flex-1 basis-0 items-center justify-end gap-2">
-          <a href={APP_URL} className="link-hover hidden rounded-control px-3 py-2 text-[15px] font-medium text-text-primary md:inline-block">
+        <div className="flex flex-1 basis-0 items-center justify-end gap-5">
+          <a href={APP_URL} className="link-slide hidden text-[15px] font-medium text-text-primary md:inline-block">
             Log in
           </a>
           <ButtonLink href={APP_URL} className="hidden md:inline-flex">
             Get started
           </ButtonLink>
           <button
+            ref={toggleRef}
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-control border border-control-border text-text-primary md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-control-border bg-white text-text-primary md:hidden"
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -91,21 +96,21 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="site-menu" aria-label="Main" className="border-t border-border px-5 pb-5 pt-2 md:hidden">
+        <nav id="site-menu" aria-label="Main" className="border-b border-border bg-bg px-5 pb-6 pt-2 md:hidden">
           <ul className="flex flex-col">
             {TABS.map((tab) => (
               <li key={tab.href}>
                 <Link
                   href={tab.href}
                   aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`block rounded-control px-2 py-3 text-[17px] ${isActive(tab.href) ? "font-semibold text-text-primary" : "text-text-muted"}`}
+                  className={`block rounded-control px-1 py-3 font-serif text-[30px] leading-tight ${isActive(tab.href) ? "text-text-primary" : "text-text-muted"}`}
                 >
                   {tab.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={APP_URL} className="block rounded-control px-2 py-3 text-[17px] text-text-muted">
+              <a href={APP_URL} className="block rounded-control px-1 py-3 text-[17px] font-medium text-text-primary">
                 Log in
               </a>
             </li>

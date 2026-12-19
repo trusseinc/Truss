@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 
-// The Truss web app's design tokens (app.trusspayroll.com, src/app/globals.css), so the landing site
-// looks like the product. Only these colours exist: Tailwind's stock palette is replaced, not extended.
+// The landing site's palette: the iPhone app's warm off-white page, Truss navy for text and dark
+// buttons, Truss orange only as a small accent. Only these colours exist: Tailwind's stock palette is
+// replaced, not extended. Muted text is 5.6:1 on the page colour and 6.2:1 on white.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
@@ -9,45 +10,40 @@ const config: Config = {
       transparent: "transparent",
       current: "currentColor",
       white: "#ffffff",
-      bg: "#ffffff",
-      sidebar: "#f8f8f9",
-      soft: "#f2f2f4",
-      border: "#ececee",
-      "control-border": "#e2e2e5",
-      "text-primary": "#111318",
-      "text-muted": "#6b6f76",
-      ink: "#111318",
+      bg: "#f6f4f1",
+      /** A second warm tone for alternating bands. */
+      sidebar: "#efebe5",
+      soft: "#ebe6de",
+      border: "#e4dfd6",
+      "control-border": "#d9d3c9",
+      "text-primary": "#112141",
+      "text-muted": "#5b6170",
+      ink: "#112141",
+      "ink-hover": "#0a1530",
       "on-ink": "#ffffff",
       brand: "#112141",
-      "brand-tint": "#eef1f7",
-      // Truss orange: #E8662A for fills, badges and lines; #C2531E for orange text (4.6:1 on white).
+      // Truss orange: fills, dots and lines only; #C2531E where orange must be text (4.6:1 on white).
       accent: "#e8662a",
       "accent-text": "#c2531e",
-      link: "#2f55a4",
-      "tag-green-fill": "#e3f2e8",
-      "tag-green-text": "#1e5a34",
-      "tag-orange-fill": "#fce7de",
-      "tag-orange-text": "#a13d12",
-      "tag-blue-fill": "#e3eaf6",
-      "tag-blue-text": "#1d3a6b",
-      "tag-grey-fill": "#ececee",
-      "tag-grey-text": "#3a3f4b",
+      /** The Wordmark keeps the web app's ink exactly. */
+      wordmark: "#111318",
     },
     extend: {
       fontFamily: {
         sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
       },
       borderRadius: {
         control: "8px",
-        card: "14px",
+        card: "24px",
       },
       maxWidth: {
-        page: "1160px",
+        page: "1200px",
       },
       boxShadow: {
-        frame: "0 1px 2px rgb(17 19 24 / 0.04), 0 12px 32px -12px rgb(17 19 24 / 0.14), 0 32px 64px -32px rgb(17 19 24 / 0.12)",
-        lift: "0 2px 4px rgb(17 19 24 / 0.04), 0 16px 32px -16px rgb(17 19 24 / 0.16)",
-        photo: "0 1px 2px rgb(17 19 24 / 0.06), 0 10px 24px -8px rgb(17 19 24 / 0.22)",
+        frame: "0 1px 2px rgb(17 33 65 / 0.05), 0 18px 40px -18px rgb(17 33 65 / 0.22), 0 40px 80px -40px rgb(17 33 65 / 0.18)",
+        card: "0 1px 2px rgb(17 33 65 / 0.04), 0 8px 24px -12px rgb(17 33 65 / 0.10)",
+        photo: "0 1px 2px rgb(17 33 65 / 0.08), 0 12px 28px -10px rgb(17 33 65 / 0.30)",
       },
     },
   },

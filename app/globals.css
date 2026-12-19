@@ -5,11 +5,13 @@
 /* Light only, whatever the device's colour scheme (same rule as the web app). */
 :root {
   color-scheme: light only;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 96px;
+  background: #f6f4f1;
 }
 
 body {
@@ -17,172 +19,318 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Visible keyboard focus on every link, button and control. */
-:focus-visible {
-  outline: 2px solid #2f55a4;
-  outline-offset: 2px;
+/* Lenis (smooth scrolling) needs these; they do nothing when it is off. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-/* The FAQ's disclosure triangle is replaced by a drawn chevron. */
-summary::-webkit-details-marker {
-  display: none;
+/* Visible keyboard focus on every link, button and control. */
+:focus-visible {
+  outline: 2px solid #112141;
+  outline-offset: 3px;
 }
-summary {
-  list-style: none;
-}
-details[open] .faq-chevron {
-  transform: rotate(180deg);
+
+/* Headlines: Instrument Serif, regular, tight. */
+.display {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Motion. Transform and opacity only. Everything is visible in the HTML as served: the hero runs on
-   CSS alone, and an element is hidden for its reveal only by script, only once it is below the fold.
-   With reduce-motion on, nothing moves.
+   Split headings (components/Split.tsx): each word sits in a mask so it can rise into place.
+   --------------------------------------------------------------------------------------------- */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders and the serif's overshoot, without changing the line height. */
+  padding: 0.06em 0.02em 0.16em;
+  margin: -0.06em -0.02em -0.16em;
+}
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Buttons, cards and links.
    --------------------------------------------------------------------------------------------- */
 
-:root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Hero: headline, subline, buttons and screenshot fade up in sequence, 80 ms apart, 500 ms each. */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-}
-@keyframes fade-up-scale {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.98);
-  }
-}
-.hero-in {
-  animation: fade-up 500ms var(--ease-out) both;
-  animation-delay: calc(var(--step, 0) * 80ms);
-}
-.hero-in-scale {
-  animation: fade-up-scale 500ms var(--ease-out) both;
-  animation-delay: calc(var(--step, 0) * 80ms);
-}
-
-/* Scroll reveals (components/Reveal.tsx sets data-reveal). */
-[data-reveal] {
+/* Pills scale to 102 % and darken; they press down to 98 %. */
+.pill {
   transition:
-    opacity 500ms var(--ease-out),
-    transform 500ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
+    transform 220ms var(--ease-out),
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
 }
-[data-reveal="hidden"] {
-  opacity: 0;
-  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 12px), 0);
-}
-[data-reveal="hidden"].draw-line {
-  opacity: 1;
-  transform: scaleY(0);
-}
-.draw-line {
-  transform-origin: top left;
-}
-[data-reveal].draw-line {
-  transition-duration: 450ms;
-}
-@media (min-width: 768px) {
-  [data-reveal="hidden"].draw-line {
-    transform: scaleX(0);
+@media (hover: hover) {
+  .pill:hover {
+    transform: scale(1.02);
   }
 }
+.pill:active {
+  transform: scale(0.98);
+}
 
-/* Cards that lift 2 px on hover; the softer shadow fades in on a layer, so only opacity animates. */
+/* Cards lift 4 px; a softer, larger shadow fades in on a layer, so only opacity animates. */
 .lift {
   position: relative;
-  transition: transform 200ms var(--ease-out);
+  transition: transform 320ms var(--ease-out);
 }
 .lift::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 2px 4px rgb(17 19 24 / 0.04), 0 16px 32px -16px rgb(17 19 24 / 0.16);
+  box-shadow: 0 2px 6px rgb(17 33 65 / 0.04), 0 28px 56px -24px rgb(17 33 65 / 0.22);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 200ms var(--ease-out);
+  transition: opacity 320ms var(--ease-out);
 }
 @media (hover: hover) {
   .lift:hover {
-    transform: translate3d(0, -2px, 0);
+    transform: translate3d(0, -4px, 0);
   }
   .lift:hover::after {
     opacity: 1;
   }
 }
 
-/* Links: an orange underline on hover. */
-.link-hover {
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition:
-    color 150ms ease,
-    text-decoration-color 150ms ease;
+/* Links: an underline that slides in from the left (drawn with a background, so nothing reflows). */
+.link-slide {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 320ms var(--ease-out);
 }
-.link-hover:hover {
-  text-decoration-color: #e8662a;
+.link-slide:hover,
+.link-slide[aria-current="page"] {
+  background-size: 100% 1px;
 }
 
-/* Team: the instant-photo frames. Their landing animation is driven by app/team/CameraHeading.tsx;
-   at rest each one keeps its tilt, and straightens and lifts on hover. */
-.team-photo {
-  transform: rotate(var(--tilt, 0deg));
-  transition: transform 250ms var(--ease-out);
+/* The FAQ's disclosure triangle is replaced by a drawn plus that turns into a minus. */
+summary::-webkit-details-marker {
+  display: none;
 }
-@media (hover: hover) {
-  .team-photo:hover {
-    transform: translate3d(0, -6px, 0) rotate(0deg);
+summary {
+  list-style: none;
+}
+.faq-plus span:last-child {
+  transition: transform 320ms var(--ease-out);
+}
+details[open] .faq-plus span:last-child {
+  transform: rotate(90deg) scaleX(0);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Phone (components/Phone.tsx): sizes follow the phone's own width (container units).
+   --------------------------------------------------------------------------------------------- */
+.phone {
+  container-type: inline-size;
+  position: relative;
+}
+.phone-body {
+  position: relative;
+  padding: 3.1cqw;
+  border-radius: 16.5cqw;
+  background: linear-gradient(150deg, #4a4e57 0%, #1d1f24 22%, #0e0f12 60%, #23252b 100%);
+  box-shadow:
+    inset 0 0 0 0.45cqw #6b6f78,
+    inset 0 0 0 1.1cqw #0b0c0e,
+    0 2px 4px rgb(17 33 65 / 0.10),
+    0 30px 60px -24px rgb(17 33 65 / 0.42),
+    0 70px 120px -50px rgb(17 33 65 / 0.30);
+}
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 13.6cqw;
+  background: #f6f4f1;
+  /* Clip the rounded corners on the GPU in Safari too. */
+  isolation: isolate;
+}
+.phone-island {
+  position: absolute;
+  left: 50%;
+  top: 2.9cqw;
+  width: 30cqw;
+  height: 8.6cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #050506;
+  z-index: 2;
+}
+.phone-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14.5cqw;
+  padding: 0 8cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 4.1cqw;
+  font-weight: 600;
+  color: #111318;
+  z-index: 1;
+}
+.phone-home {
+  position: absolute;
+  left: 50%;
+  bottom: 2cqw;
+  width: 35cqw;
+  height: 1.3cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #111318;
+  z-index: 1;
+}
+.phone-button {
+  position: absolute;
+  width: 1cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #2a2c31, #50535b);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The hero cloud: three painted layers drifting slowly (about 40 s a loop), transform only.
+   --------------------------------------------------------------------------------------------- */
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) rotate(4deg) scale(1.05);
   }
 }
-/* While the script is about to shoot the photos, they wait unseen; if it never runs, a pure-CSS
-   timer shows them after 3 s, so nothing stays hidden. Without script, or with reduce-motion,
-   they are simply there. */
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) rotate(-5deg) scale(0.97);
+  }
+}
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2%, 4%, 0) rotate(6deg);
+  }
+}
+.cloud-a {
+  animation: drift-a 40s ease-in-out infinite;
+}
+.cloud-b {
+  animation: drift-b 46s ease-in-out infinite;
+}
+.cloud-c {
+  animation: drift-c 38s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Entrances. Everything is visible in the HTML as served. Only while the script is about to take
+   over (scripting on, motion allowed, <html> not yet marked data-motion) are the entrance pieces
+   held back, and a CSS timer shows them after 3 s if the script never runs. Once the script marks
+   <html>, it alone decides what is hidden, and it reveals it. Reduce-motion: nothing is held back.
+   --------------------------------------------------------------------------------------------- */
 @keyframes show-late {
   to {
     opacity: 1;
   }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .team-row:not([data-shot]) .team-photo,
-  .team-row:not([data-shot]) .team-caption {
+  html:not([data-motion]) [data-hero-in],
+  html:not([data-motion]) [data-hero-line],
+  html:not([data-motion]) [data-hero-phone],
+  html:not([data-motion]) [data-hero-cloud],
+  html:not([data-motion]) [data-split] .split-word,
+  html:not([data-motion]) [data-rise],
+  html:not([data-motion]) .photo-ring-flyer {
     opacity: 0;
     animation: show-late 1ms 3s forwards;
   }
 }
 
-/* Page changes between tabs crossfade (React's view transition), in 150 ms. */
+/* Team ring (app/team/TeamRing.tsx): the finished ring, laid out by CSS alone. */
+.photo-ring {
+  --ring: min(calc(100svh - 330px), calc(100vw - 32px), 640px);
+  --pw: clamp(50px, calc(var(--ring) * 0.15), 100px);
+  --r: calc(var(--ring) / 2 - var(--pw) * 0.66);
+  position: relative;
+  width: var(--ring);
+  height: var(--ring);
+  min-width: 260px;
+  min-height: 260px;
+}
+.photo-ring-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--pw);
+  height: calc(var(--pw) * 1.2);
+  transform: translate(-50%, -50%) translate(calc(cos(var(--a)) * var(--r)), calc(sin(var(--a)) * var(--r)));
+}
+.photo-ring-flyer {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.instant-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 7% 7% 24%;
+  background: #ffffff;
+  border-radius: 2px;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 2px rgb(17 33 65 / 0.10), 0 10px 22px -8px rgb(17 33 65 / 0.32);
+}
+
+/* Page changes crossfade (React's view transition), in 200 ms. */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-  animation-duration: 150ms;
+  animation-duration: 200ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-in,
-  .hero-in-scale {
-    animation: none;
-  }
-  [data-reveal] {
-    transition: none;
-  }
+  .pill,
   .lift,
   .lift::after,
-  .team-photo {
+  .link-slide,
+  .faq-plus span:last-child {
     transition: none;
   }
-  .team-photo:hover {
-    transform: rotate(var(--tilt, 0deg));
-  }
+  .pill:hover,
+  .pill:active,
   .lift:hover {
     transform: none;
+  }
+  .cloud-a,
+  .cloud-b,
+  .cloud-c {
+    animation: none;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
