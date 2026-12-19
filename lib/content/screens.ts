@@ -7,7 +7,7 @@ export const WEB_SCREENS: Record<WebScreen, { src: string; width: number; height
     src: "/screens/home.png",
     width: 2560,
     height: 1600,
-    alt: "The Truss web app's Home screen: the company's earnings, what is outstanding and overdue, documents waiting for signature, and recent activity, with jobs and clients in the sidebar.",
+    alt: "The Truss web app's Home screen: earnings of $7,525 for the last 30 days with a rising chart, $1,550 outstanding, nothing overdue, a document waiting for signature and recent activity, with jobs and clients in the sidebar and the Ask Truss panel.",
   },
   "web-job": {
     src: "/screens/job.png",
@@ -44,7 +44,7 @@ export const SCREEN_GUIDE: Record<Screenshot, string> = {
   job: "iPhone job: Driveway Sealcoat, job total, billed to date, paid net of refunds, remaining to bill, Request payment, the completed estimate and contract, an invoice.",
   addFields: "iPhone placing fields on a PDF: Sign and Date signed fields for a client, buttons for signature, initials, date, text box, name, checkbox.",
   changeOrder: "iPhone change order: amends JOB-0009, adds $425.00 for extra sealant, new total $2,160.00.",
-  "web-home": "Web app Home: earnings, outstanding and overdue, documents waiting for signature, recent activity, jobs and clients sidebar.",
+  "web-home": "Web app Home: $7,525 earnings chart, $1,550 outstanding, 0 overdue, 1 waiting for signature, recent activity, jobs and clients sidebar, Ask Truss panel.",
   "web-job": "Web app job: Kitchen remodel, $48,500 job total, billed to date, paid net of refunds, remaining to bill, contract waiting for others, Request payment.",
   "web-invoice": "Web app invoice: INV-0001, $5,000 amount due, overdue, issued Dec 1 due Dec 15, items, activity, Mark as paid.",
   "web-recipients": "Web app contract recipients: signer 1 needs to sign, text the signing link to a phone number, copy link.",
