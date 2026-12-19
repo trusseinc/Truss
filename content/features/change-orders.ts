@@ -143,7 +143,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "Change orders are part of Pro ($19.99 a month) and Business ($49.99 a month). Both include unlimited documents, teammates who can create and send change orders, and a 14-day free trial. The Free plan does not include change orders. See [pricing](/pricing) for yearly prices and extra users.",
+          text: "Change orders are part of Pro ($19.99 a month) and Business ($49.99 a month). Both include unlimited documents, teammates who can create and send change orders, and a 7-day free trial. The Free plan does not include change orders. See [pricing](/pricing) for yearly prices and extra users.",
         },
         {
           type: "p",
@@ -179,7 +179,7 @@ const page: ContentPage = {
     },
     {
       q: "Are change orders included in the Free plan?",
-      a: "No. Change orders are a Pro and Business feature. Both plans start with a 14-day free trial.",
+      a: "No. Change orders are a Pro and Business feature. Both plans start with a 7-day free trial.",
     },
   ],
   related: [

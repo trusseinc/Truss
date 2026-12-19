@@ -116,7 +116,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "Free covers 1 user and 3 signed documents a month, with unlimited invoices, but no change orders. Since subfloor and room changes are routine in flooring, you will likely want Pro at $19.99 a month or Business at $49.99 a month, each with a 14-day free trial. Card and bank payments carry a 1% Truss fee plus Stripe's processing fee, paid by you, not the client. See [pricing](/pricing).",
+          text: "Free covers 1 user and 3 signed documents a month, with unlimited invoices, but no change orders. Since subfloor and room changes are routine in flooring, you will likely want Pro at $19.99 a month or Business at $49.99 a month, each with a 7-day free trial. Card and bank payments carry a 1% Truss fee plus Stripe's processing fee, paid by you, not the client. See [pricing](/pricing).",
         },
       ],
     },

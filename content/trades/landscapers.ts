@@ -148,7 +148,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "Free covers 1 user and 3 signed documents a month, with unlimited invoices. Pro is $19.99 a month and Business is $49.99 a month, both with unlimited documents, change orders and teammates, and a 14-day free trial. When a client pays online, Truss keeps 1% and Stripe charges its own processing fee. Checks and other payments you mark as paid carry no Truss fee. Full details are on [pricing](/pricing).",
+          text: "Free covers 1 user and 3 signed documents a month, with unlimited invoices. Pro is $19.99 a month and Business is $49.99 a month, both with unlimited documents, change orders and teammates, and a 7-day free trial. When a client pays online, Truss keeps 1% and Stripe charges its own processing fee. Checks and other payments you mark as paid carry no Truss fee. Full details are on [pricing](/pricing).",
         },
       ],
     },

@@ -109,7 +109,7 @@ const page: ContentPage = {
         },
         {
           type: "p",
-          text: "Each user beyond the first on Pro or Business is $9.99 a month. Pro and Business start with a 14-day free trial. On every plan, card and bank payments carry a 1% Truss fee plus Stripe's processing fees, both paid by the contractor. Full details are on [pricing](/pricing).",
+          text: "Each user beyond the first on Pro or Business is $9.99 a month. Pro and Business start with a 7-day free trial. On every plan, card and bank payments carry a 1% Truss fee plus Stripe's processing fees, both paid by the contractor. Full details are on [pricing](/pricing).",
         },
       ],
     },

@@ -29,7 +29,8 @@ export const PLANS: Readonly<Record<PlanId, PlanTerms>> = {
 };
 
 export const YEARLY_DISCOUNT_PERCENT = 10;
-export const TRIAL_DAYS = 14;
+/** The free trial on new Pro and Business plans: the billing function's TRIAL_PERIOD_DAYS (7 since 2026-12-19). */
+export const TRIAL_DAYS = 7;
 export const PLATFORM_FEE_PERCENT = 1;
 /** More users than Business holds is Enterprise. */
 export const ENTERPRISE_ABOVE = PLANS.business.maxMembers;

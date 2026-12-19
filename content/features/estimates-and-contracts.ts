@@ -145,7 +145,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "On the Free plan you can send 3 documents a month. A document counts in the month you first send it, and a voided one still counts. Resends and drafts are free, and invoices never count. Pro ($19.99 a month) and Business ($49.99 a month) send unlimited estimates and contracts, add change orders and teammates, and start with a 14-day free trial. See [pricing](/pricing).",
+          text: "On the Free plan you can send 3 documents a month. A document counts in the month you first send it, and a voided one still counts. Resends and drafts are free, and invoices never count. Pro ($19.99 a month) and Business ($49.99 a month) send unlimited estimates and contracts, add change orders and teammates, and start with a 7-day free trial. See [pricing](/pricing).",
         },
       ],
     },

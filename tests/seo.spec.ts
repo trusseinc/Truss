@@ -71,7 +71,23 @@ test.describe("every page", () => {
     const text = await llms.text();
     expect(text.startsWith("# Truss\n")).toBe(true);
     for (const path of ALL_PATHS.filter((p) => p !== "/")) expect(text).toContain(`${SITE}${path}`);
-    expect((await request.get("/llms-full.txt")).status()).toBe(200);
+    const full = await request.get("/llms-full.txt");
+    expect(full.status()).toBe(200);
+
+    // The free trial is 7 days (2026-12-19; it was 14): llms.txt, llms-full.txt, the JSON-LD offers,
+    // and the pages that state it.
+    const fullText = await full.text();
+    for (const body of [text, fullText]) {
+      expect(body).toContain("7-day free trial");
+      expect(body).not.toMatch(/14-day (free )?trial/i);
+    }
+    for (const path of ["/", "/pricing", "/about-truss", "/compare/docusign"]) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).toContain("7-day free trial");
+      expect(html, path).not.toMatch(/14-day (free )?trial/i);
+    }
+    const ld = (await (await request.get("/")).text()).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)?.join("") ?? "";
+    expect(ld).toContain("7-day free trial");
 
     const missing = await page.goto("/no-such-page");
     expect(missing?.status()).toBe(404);

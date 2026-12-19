@@ -134,7 +134,7 @@ const page: ContentPage = {
           items: [
             "**Invoices and payments in the same place.** Send an invoice and your client pays by card or bank on every plan, including Free. See [payments](/payments).",
             "**Change orders that update the job total.** Once everyone signs a change order, Truss adds it to the job total and offers to put it on your invoices. See [change orders](/change-orders).",
-            "**Monthly plans with no annual commitment.** Pay month to month, or yearly for 10% off, with a 14-day free trial on Pro and Business.",
+            "**Monthly plans with no annual commitment.** Pay month to month, or yearly for 10% off, with a 7-day free trial on Pro and Business.",
             "**No envelope counting on paid plans.** Pro and Business send unlimited documents, and invoices never count toward the Free limit.",
             "**Texts from your own number.** You text signing and pay links from your phone at no added cost from Truss.",
           ],

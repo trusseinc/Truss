@@ -122,7 +122,7 @@ const page: ContentPage = {
             ["Envelope with recipients", "A document with signers: you first, then clients in your order"],
             ["SMS delivery", "Text the link yourself from your own phone"],
             ["A separate invoicing tool", "Invoices on the same job, paid by card or bank"],
-            ["Annual plan", "Monthly or yearly Truss plan, 14-day free trial on Pro and Business"],
+            ["Annual plan", "Monthly or yearly Truss plan, 7-day free trial on Pro and Business"],
           ],
         },
       ],
@@ -184,7 +184,7 @@ const page: ContentPage = {
     },
     {
       q: "Can I try Truss before I cancel DocuSign?",
-      a: "Yes. The Free plan lets you send 3 documents a month at no cost, and Pro and Business start with a 14-day free trial. You can run both while your DocuSign term finishes.",
+      a: "Yes. The Free plan lets you send 3 documents a month at no cost, and Pro and Business start with a 7-day free trial. You can run both while your DocuSign term finishes.",
     },
     {
       q: "Is Truss a good DocuSign alternative for small business?",

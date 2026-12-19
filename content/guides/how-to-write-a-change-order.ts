@@ -203,7 +203,7 @@ const page: ContentPage = {
         },
         {
           type: "p",
-          text: "Pro is $19.99 a month and Business is $49.99 a month, each with a 14-day free trial. The Free plan does not include change orders. Read more about [change orders in Truss](/change-orders) or compare plans on the [pricing page](/pricing).",
+          text: "Pro is $19.99 a month and Business is $49.99 a month, each with a 7-day free trial. The Free plan does not include change orders. Read more about [change orders in Truss](/change-orders) or compare plans on the [pricing page](/pricing).",
         },
       ],
     },

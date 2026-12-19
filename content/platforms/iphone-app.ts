@@ -159,7 +159,7 @@ const page: ContentPage = {
         },
         {
           type: "p",
-          text: "Free covers 1 user and 3 documents sent a month. Pro is $19.99 a month and Business is $49.99 a month, with a 14-day free trial on either. See [pricing](/pricing) for yearly prices and extra users.",
+          text: "Free covers 1 user and 3 documents sent a month. Pro is $19.99 a month and Business is $49.99 a month, with a 7-day free trial on either. See [pricing](/pricing) for yearly prices and extra users.",
         },
       ],
     },
