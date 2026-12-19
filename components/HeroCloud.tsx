@@ -9,13 +9,12 @@ const LAYERS = [
 /**
  * The painted cloud behind the hero phones: Truss navy, orange and a little cream, heavily blurred
  * organic shapes with fine grain (scripts/prepare-images.mjs). Three layers drift slowly on their own
- * (about 40 s a loop); the script settles its size on load and grows it a little on scroll. The middle
- * layer is the page's largest paint, so it is preloaded.
+ * (about 40 s a loop, CSS only). The middle layer is the page's largest paint, so it is preloaded.
  */
 export function HeroCloud({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" data-hero-cloud="" className={`pointer-events-none ${className}`}>
-      <div data-hero-cloud-scale="" className="relative h-full w-full">
+    <div aria-hidden="true" className={`pointer-events-none ${className}`}>
+      <div className="relative h-full w-full">
         {LAYERS.map(([src, drift]) => (
           <div key={src} className={`cloud-layer ${drift}`}>
             <Image

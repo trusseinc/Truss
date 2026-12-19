@@ -4,7 +4,6 @@ import { ButtonLink } from "@/components/Buttons";
 import { ArrowRightIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Phone } from "@/components/Phone";
-import { Split } from "@/components/Split";
 import { RichText } from "@/components/content/RichText";
 import { pageByPath, trailFor } from "@/lib/content/registry";
 import { WEB_SCREENS, isWebScreen } from "@/lib/content/screens";
@@ -153,18 +152,17 @@ export function ContentPageView({ page }: { page: ContentPage }) {
             </ol>
           </nav>
 
-          {/* The hero comes in with CSS alone, so it paints before the motion script loads. */}
           <div className={`mt-10 grid items-center gap-14 pb-16 sm:mt-14 md:pb-24 ${web ? "" : "lg:grid-cols-[1.15fr_0.85fr]"}`}>
             <div className={web ? "mx-auto max-w-[880px] text-center" : ""}>
-              <p className="rise-in inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-[14px] font-medium text-text-primary shadow-card">
+              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-[14px] font-medium text-text-primary shadow-card">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
                 {page.eyebrow}
               </p>
-              <Split as="h1" id="page-title" onLoad text={page.h1} className="display mt-6 text-[46px] sm:text-[64px] lg:text-[76px]" />
-              <p className="rise-in mt-6 text-[19px] leading-relaxed text-text-muted [--delay:120ms] sm:text-[21px]">
+              <h1 id="page-title" className="display mt-6 text-[40px] sm:text-[52px] lg:text-[64px]">{page.h1}</h1>
+              <p className="mt-6 text-[19px] leading-relaxed text-text-muted sm:text-[21px]">
                 {page.intro}
               </p>
-              <div className={`rise-in mt-8 flex flex-wrap items-center gap-4 [--delay:200ms] ${web ? "justify-center" : ""}`}>
+              <div className={`mt-8 flex flex-wrap items-center gap-4 ${web ? "justify-center" : ""}`}>
                 <ButtonLink href={APP_URL} size="lg">
                   Get started free
                 </ButtonLink>
@@ -173,11 +171,11 @@ export function ContentPageView({ page }: { page: ContentPage }) {
                 </Link>
               </div>
               {/* The plain-language summary every page carries, near the top. */}
-              <p className={`rise-in mt-8 max-w-[620px] border-l-2 [--delay:280ms] border-accent pl-4 text-[15px] leading-relaxed text-text-muted ${web ? "mx-auto text-left" : ""}`}>
+              <p className={`mt-8 max-w-[620px] border-l-2 border-accent pl-4 text-[15px] leading-relaxed text-text-muted ${web ? "mx-auto text-left" : ""}`}>
                 {SUMMARY}
               </p>
             </div>
-            <figure className={`rise-in [--delay:240ms] ${web ? "mx-auto w-full max-w-[1000px]" : ""}`}>
+            <figure className={web ? "mx-auto w-full max-w-[1000px]" : undefined}>
               <Shot screen={page.hero.screen} priority tilt={web ? 0 : 3} />
               <figcaption className="mt-6 text-center text-[14px] text-text-muted">{page.hero.caption}</figcaption>
             </figure>
@@ -188,7 +186,7 @@ export function ContentPageView({ page }: { page: ContentPage }) {
       {/* Guides: the short answer first. */}
       {page.summary && (
         <section aria-label="In short" className="mx-auto max-w-[800px] px-5 pb-16 sm:px-8">
-          <div data-rise="" className="rounded-card border border-border bg-white px-7 py-6 shadow-card">
+          <div className="rounded-card border border-border bg-white px-7 py-6 shadow-card">
             <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-accent-text">In short</p>
             <p className="mt-2 text-[18px] leading-relaxed text-text-primary">
               <RichText text={page.summary} />
@@ -201,11 +199,11 @@ export function ContentPageView({ page }: { page: ContentPage }) {
       {page.steps && page.steps.length > 0 && (
         <section aria-labelledby="how-title" className="bg-sidebar py-20 md:py-28">
           <div className="mx-auto max-w-page px-5 sm:px-8">
-            <Split id="how-title" text="How it works" className="display text-center text-[40px] sm:text-[56px]" />
-            <ol data-stagger="" className={`mt-12 grid gap-5 ${page.steps.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+            <h2 id="how-title" className="display text-center text-[30px] sm:text-[38px] lg:text-[44px]">How it works</h2>
+            <ol className={`mt-12 grid gap-5 ${page.steps.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {page.steps.map((step, index) => (
-                <li key={step.title} data-rise="" className="lift rounded-card border border-border bg-white p-7">
-                  <span className="font-serif text-[34px] leading-none text-accent-text">{index + 1}</span>
+                <li key={step.title} className="lift rounded-card border border-border bg-white p-7">
+                  <span className="display text-[30px] text-accent-text">{index + 1}</span>
                   <h3 className="mt-4 text-[19px] font-semibold tracking-[-0.01em]">{step.title}</h3>
                   <p className="mt-2 text-[16px] leading-relaxed text-text-muted">
                     <RichText text={step.text} />
@@ -221,10 +219,10 @@ export function ContentPageView({ page }: { page: ContentPage }) {
       <div className="mx-auto max-w-[760px] px-5 py-20 sm:px-8 md:py-28">
         {page.sections.map((section, index) => (
           <section key={section.heading} aria-labelledby={`s-${index}`} className="mt-16 first:mt-0">
-            <Split id={`s-${index}`} text={section.heading} className="display text-[34px] sm:text-[44px]" />
+            <h2 id={`s-${index}`} className="display text-[30px] sm:text-[38px] lg:text-[44px]">{section.heading}</h2>
             <div className="mt-6 flex flex-col gap-6">
               {section.blocks.map((block, blockIndex) => (
-                <div key={blockIndex} data-rise="">
+                <div key={blockIndex}>
                   <BlockView block={block} />
                 </div>
               ))}
@@ -235,10 +233,10 @@ export function ContentPageView({ page }: { page: ContentPage }) {
 
       {/* FAQ */}
       <section aria-labelledby="faq-title" className="mx-auto max-w-[860px] px-5 pb-24 sm:px-8 md:pb-28">
-        <Split id="faq-title" text="Questions" className="display text-center text-[40px] sm:text-[56px]" />
-        <div data-stagger="" className="mt-10 border-t border-border">
+        <h2 id="faq-title" className="display text-center text-[30px] sm:text-[38px] lg:text-[44px]">Questions</h2>
+        <div className="mt-10 border-t border-border">
           {page.faq.map((item) => (
-            <details key={item.q} data-rise="" className="border-b border-border">
+            <details key={item.q} className="border-b border-border">
               <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[18px] font-medium sm:text-[20px]">
                 <h3 className="text-[inherit] font-[inherit]">{item.q}</h3>
                 <span aria-hidden="true" className="faq-plus relative size-4 shrink-0">
@@ -258,10 +256,10 @@ export function ContentPageView({ page }: { page: ContentPage }) {
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="bg-sidebar py-20 md:py-24">
           <div className="mx-auto max-w-page px-5 sm:px-8">
-            <Split id="related-title" text="Related" className="display text-[36px] sm:text-[48px]" />
-            <ul data-stagger="" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 id="related-title" className="display text-[30px] sm:text-[38px] lg:text-[44px]">Related</h2>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
-                <li key={item.path} data-rise="">
+                <li key={item.path}>
                   <Link href={item.path} className="lift group flex h-full flex-col rounded-card border border-border bg-white p-7">
                     <span className="text-[13px] font-medium uppercase tracking-[0.08em] text-text-muted">{kindLabel(item)}</span>
                     <span className="mt-3 text-[20px] font-semibold tracking-[-0.01em] text-text-primary">{item.navLabel}</span>
@@ -279,11 +277,11 @@ export function ContentPageView({ page }: { page: ContentPage }) {
 
       {/* Call to action */}
       <section aria-labelledby="cta-title" className="px-5 py-24 text-center sm:px-8 md:py-32">
-        <Split as="h2" id="cta-title" text="Start free. Upgrade when you need more." className="display mx-auto max-w-[900px] text-[44px] sm:text-[64px]" />
-        <p data-rise="" className="mx-auto mt-5 max-w-[560px] text-[18px] text-text-muted">
+        <h2 id="cta-title" className="display mx-auto max-w-[900px] text-[30px] sm:text-[38px] lg:text-[44px]">Start free. Upgrade when you need more.</h2>
+        <p className="mx-auto mt-5 max-w-[560px] text-[18px] text-text-muted">
           The Free plan includes {PLANS.free.documentsPerMonth} documents a month and unlimited invoices, on the iPhone and the web.
         </p>
-        <div data-rise="" className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <ButtonLink href={APP_URL} size="lg">
             Get started free
           </ButtonLink>

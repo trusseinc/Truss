@@ -42,7 +42,7 @@ function StatusIcons() {
 
 /**
  * A realistic iPhone drawn in CSS (no logo), holding a real screen of the app cut from the App Store
- * screenshots. `screenProps` mark the screen for its scroll parallax.
+ * screenshots.
  */
 export function Phone({
   screen,
@@ -50,7 +50,6 @@ export function Phone({
   style,
   priority = false,
   sizes,
-  screenData = false,
 }: {
   screen: ScreenName;
   className?: string;
@@ -58,8 +57,6 @@ export function Phone({
   priority?: boolean;
   /** The phone's rendered width, for picking the image size. */
   sizes: string;
-  /** Marks the screen so it scrolls a little inside the phone (data-panel-screen). */
-  screenData?: boolean;
 }) {
   const { src, alt } = SCREENS[screen];
   return (
@@ -71,7 +68,7 @@ export function Phone({
       <span aria-hidden="true" className="phone-button -right-[0.7cqw] top-[31%] h-[15%]" />
       <div className="phone-body">
         <div className="phone-screen">
-          <div className="absolute inset-0" {...(screenData ? { "data-panel-screen": "" } : {})}>
+          <div className="absolute inset-0">
             <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover object-top" />
           </div>
           <div className="phone-status" aria-hidden="true">

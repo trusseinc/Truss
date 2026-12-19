@@ -26,8 +26,8 @@ export function PlanCards() {
         />
       </div>
 
-      <ul data-stagger="" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <li data-rise="">
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <li>
           <Card title="Free" amount="$0" cadence="forever" note={null} button="Get started free">
             <Feature>1 user</Feature>
             <Feature>{PLANS.free.documentsPerMonth} documents a month</Feature>
@@ -35,7 +35,7 @@ export function PlanCards() {
             <Feature>Card and bank payments at the {PLATFORM_FEE_PERCENT}% fee</Feature>
           </Card>
         </li>
-        <li data-rise="">
+        <li>
           <PaidCard plan={PLANS.pro} interval={interval} featured>
             <Feature>Up to {PLANS.pro.maxMembers} users</Feature>
             <Feature>Unlimited documents</Feature>
@@ -43,14 +43,14 @@ export function PlanCards() {
             <Feature>Public profile page</Feature>
           </PaidCard>
         </li>
-        <li data-rise="">
+        <li>
           <PaidCard plan={PLANS.business} interval={interval}>
             <Feature>Up to {PLANS.business.maxMembers} users</Feature>
             <Feature>Everything in Pro</Feature>
             <Feature>Built for crews and office staff</Feature>
           </PaidCard>
         </li>
-        <li data-rise="">
+        <li>
           <Card title="Enterprise" amount="Contact us" cadence={null} note="Priced for your team." button="Contact us" href={ENTERPRISE_MAILTO}>
             <Feature>More than {ENTERPRISE_ABOVE} users</Feature>
             <Feature>Everything in Business</Feature>

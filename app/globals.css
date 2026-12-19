@@ -37,28 +37,12 @@ html.lenis body {
   outline-offset: 3px;
 }
 
-/* Headlines: Instrument Serif, regular, tight. */
+/* Headings: Figtree bold, tight (the web app's font). */
 .display {
-  font-family: var(--font-serif), ui-serif, Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.02;
-}
-
-/* ---------------------------------------------------------------------------------------------
-   Split headings (components/Split.tsx): each word sits in a mask so it can rise into place.
-   --------------------------------------------------------------------------------------------- */
-.split-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  /* Room for descenders and the serif's overshoot, without changing the line height. */
-  padding: 0.06em 0.02em 0.16em;
-  margin: -0.06em -0.02em -0.16em;
-}
-.split-word {
-  display: inline-block;
-  will-change: transform;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -204,6 +188,28 @@ details[open] .faq-plus span:last-child {
 }
 
 /* ---------------------------------------------------------------------------------------------
+   Home hero phones (app/page.tsx). A tilted phone is about 2.2 times as tall as it is wide. From
+   640 px the hero is the screen under the nav and the phones take the room the text leaves: by the
+   screen height (svh) first, and never more than the stage below the text (container units), so both
+   phones, bottom edges included, fit with about 24 px to spare. On a phone the text comes first and
+   the first phone fits under it; the second sits a little lower.
+   --------------------------------------------------------------------------------------------- */
+.hero-phone {
+  width: clamp(140px, calc((100svh - 500px) / 2.2), 190px);
+}
+.hero-phone-second {
+  margin-top: clamp(12px, 2.5svh, 28px);
+}
+@media (min-width: 640px) {
+  .hero-stage {
+    container-type: size;
+  }
+  .hero-phone {
+    width: clamp(120px, calc((100cqh - 34px) / 2.2), 300px);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
    The hero cloud: three painted layers drifting slowly (about 40 s a loop), transform only.
    --------------------------------------------------------------------------------------------- */
 .cloud-layer {
@@ -249,10 +255,9 @@ details[open] .faq-plus span:last-child {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Entrances. Everything is visible in the HTML as served. Only while the script is about to take
-   over (scripting on, motion allowed, <html> not yet marked data-motion) are the entrance pieces
-   held back, and a CSS timer shows them after 3 s if the script never runs. Once the script marks
-   <html>, it alone decides what is hidden, and it reveals it. Reduce-motion: nothing is held back.
+   The hero phones' entrance. They are in the HTML as served; only while the motion script is about
+   to take over (scripting on, motion allowed, <html> not yet marked data-motion) are they held back,
+   and a CSS timer shows them after 3 s if the script never runs. Text is never held back.
    --------------------------------------------------------------------------------------------- */
 @keyframes show-late {
   to {
@@ -260,18 +265,14 @@ details[open] .faq-plus span:last-child {
   }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion]) [data-hero-in],
-  html:not([data-motion]) [data-hero-line],
-  html:not([data-motion]) [data-hero-phone],
-  html:not([data-motion]) [data-split] .split-word,
-  html:not([data-motion]) [data-rise] {
+  html:not([data-motion]) [data-hero-phone] {
     opacity: 0;
     animation: show-late 1ms 3s forwards;
   }
 }
 
 /* Team page (app/team/page.tsx): instant-photo cards of the founders. CSS only, so the page has no
-   animation script that could fail. On load the heading rises 24 px, then the cards drop 40 px from
+   animation script that could fail. On load the cards drop 40 px from
    above with a little extra rotation and settle into their tilt with a soft spring, 150 ms apart.
    The drop is on .card-drop and the tilt and hover on .snapshot, so the two never fight. */
 .snapshot {
@@ -322,41 +323,16 @@ details[open] .faq-plus span:last-child {
   filter: drop-shadow(0 1px 1px rgb(17 19 24 / 0.08));
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
 @keyframes card-drop {
   from {
     opacity: 0;
     transform: translateY(-40px) rotate(var(--extra, 0deg));
   }
 }
-/* A top-of-page Split heading (<Split onLoad>): the words rise in turn, 50 ms apart. */
-@keyframes word-in {
-  from {
-    transform: translateY(110%);
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .word-in {
-    animation: word-in 1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 50ms) both;
-  }
-  .rise-in {
-    animation: rise-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
-  }
   .card-drop {
     animation: card-drop 500ms cubic-bezier(0.34, 1.45, 0.64, 1) var(--delay, 0ms) both;
   }
-}
-
-/* Page changes crossfade (React's view transition), in 200 ms. */
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: 200ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -382,11 +358,6 @@ details[open] .faq-plus span:last-child {
   .cloud-a,
   .cloud-b,
   .cloud-c {
-    animation: none;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
     animation: none;
   }
 }

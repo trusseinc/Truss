@@ -6,10 +6,9 @@ import { ButtonLink } from "@/components/Buttons";
 import { HeroCloud } from "@/components/HeroCloud";
 import { Phone } from "@/components/Phone";
 import { JsonLd } from "@/components/JsonLd";
-import { Split } from "@/components/Split";
 import { SUMMARY, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { ArrowRightIcon, CardIcon, ChangeOrderIcon, LaptopIcon, PhoneIcon, SignatureIcon } from "@/components/Icons";
-import { APP_STORE_URL, APP_URL } from "@/lib/links";
+import { APP_URL } from "@/lib/links";
 import { PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, price } from "@/lib/plans";
 
 const DESCRIPTION =
@@ -105,34 +104,23 @@ const FAQ = [
   },
 ] as const;
 
-const sectionTitle = "display text-center text-[44px] sm:text-[60px] lg:text-[72px]";
+const sectionTitle = "display text-center text-[30px] sm:text-[38px] lg:text-[44px]";
 
 export default function HomePage() {
   return (
     <>
       <JsonLd data={[softwareSchema(), faqSchema(FAQ, "/")]} />
       {/* 2. Hero */}
-      <section data-hero="" aria-labelledby="hero-title" className="relative overflow-x-clip">
-        <div className="mx-auto max-w-page px-5 pt-8 text-center sm:px-8 sm:pt-12">
-          <p
-            data-hero-in="badge"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-[14px] font-medium text-text-primary shadow-card"
-          >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-            {APP_STORE_URL ? "Now on the App Store" : "Now on the web"}
-          </p>
-          <h1 id="hero-title" className="display mx-auto mt-5 max-w-[980px] text-[52px] !leading-none sm:text-[64px] lg:text-[72px]">
-            <span data-hero-line="" className="block">
-              Sign. Get paid.
-            </span>
-            <span data-hero-line="" className="block">
-              Keep the job moving.
-            </span>
+      {/* The hero is exactly the screen under the sticky nav (from 640 px): the text, then both phones,
+          sized by globals.css (.hero-stage / .hero-phone) to the room the text leaves. */}
+      <section data-hero="" aria-labelledby="hero-title" className="relative flex flex-col overflow-x-clip sm:h-[calc(100svh-72px)] sm:min-h-[560px]">
+        <div className="mx-auto max-w-page px-5 pt-6 text-center sm:px-8 sm:pt-8">
+          <h1 id="hero-title" className="display mx-auto max-w-[980px] text-[40px] sm:text-[52px] lg:text-[64px]">
+            <span className="block">Sign. Get paid.</span>
+            <span className="block">Keep the job moving.</span>
           </h1>
-          <p data-hero-in="sub" className="mx-auto mt-5 max-w-[700px] text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
-            {DESCRIPTION}
-          </p>
-          <div data-hero-in="cta" className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <p className="mx-auto mt-5 max-w-[700px] text-[17px] leading-relaxed text-text-muted sm:text-[20px]">{DESCRIPTION}</p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href={APP_URL} size="lg">
               Get started
             </ButtonLink>
@@ -140,21 +128,17 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-10 max-w-[1100px] px-5 pb-24 sm:pb-32">
+        <div className="hero-stage relative mx-auto mt-6 w-full max-w-[1100px] px-5 sm:flex-1">
           <HeroCloud className="absolute -bottom-[6%] -left-[30%] -right-[30%] top-[-12%] sm:-left-[8%] sm:-right-[8%]" />
           <div className="relative flex items-start justify-center">
-            <div data-hero-drift="left" data-speed="0.7" className="relative z-10 w-[min(clamp(168px,25vw,300px),clamp(200px,29vh,320px))]">
+            <div data-hero-drift="left" data-speed="0.7" className="hero-phone relative z-10">
               <div data-hero-phone="" data-tilt="-8" style={{ transform: "rotate(-8deg)" }}>
-                <Phone screen="home" priority sizes="(min-width: 1200px) 300px, 25vw" />
+                <Phone screen="home" priority sizes="(min-width: 640px) 300px, 190px" />
               </div>
             </div>
-            <div
-              data-hero-drift="right"
-              data-speed="1.2"
-              className="relative -ml-[clamp(30px,4vw,56px)] mt-[clamp(20px,3vh,40px)] w-[min(clamp(168px,25vw,300px),clamp(200px,29vh,320px))]"
-            >
+            <div data-hero-drift="right" data-speed="1.2" className="hero-phone hero-phone-second relative -ml-[clamp(24px,4vw,56px)]">
               <div data-hero-phone="" data-tilt="6" style={{ transform: "rotate(6deg)" }}>
-                <Phone screen="job" priority sizes="(min-width: 1200px) 300px, 25vw" />
+                <Phone screen="job" priority sizes="(min-width: 640px) 300px, 190px" />
               </div>
             </div>
           </div>
@@ -163,16 +147,16 @@ export default function HomePage() {
 
       {/* 3. Three small features, after the plain-language summary every page carries. */}
       <section aria-label="What Truss does" className="mx-auto max-w-page px-5 py-16 sm:px-8 md:py-20">
-        <p data-rise="" className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-relaxed text-text-primary sm:text-[21px]">
+        <p className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-relaxed text-text-primary sm:text-[21px]">
           {SUMMARY}
         </p>
-        <ul data-stagger="" className="grid gap-12 border-t border-border pt-14 sm:grid-cols-3 sm:gap-10">
+        <ul className="grid gap-12 border-t border-border pt-14 sm:grid-cols-3 sm:gap-10">
           {FEATURES.map((feature) => (
-            <li key={feature.title} data-rise="" className="text-center sm:text-left">
+            <li key={feature.title} className="text-center sm:text-left">
               <span className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-white text-text-primary">
                 <feature.icon className="size-5" strokeWidth={1.5} />
               </span>
-              <h2 className="display mt-5 text-[30px]">{feature.title}</h2>
+              <h2 className="display mt-5 text-[22px]">{feature.title}</h2>
               <p className="mx-auto mt-2 max-w-[320px] text-[16px] leading-relaxed text-text-muted sm:mx-0">{feature.body}</p>
             </li>
           ))}
@@ -181,14 +165,14 @@ export default function HomePage() {
 
       {/* 4. Simple, Fast, Everywhere */}
       <section aria-labelledby="cards-title" className="mx-auto max-w-page px-5 pb-24 sm:px-8 md:pb-32">
-        <Split id="cards-title" text="Built for contractors." className={sectionTitle} />
-        <ul data-stagger="" className="mt-14 grid gap-5 md:grid-cols-3">
+        <h2 id="cards-title" className={sectionTitle}>Built for contractors.</h2>
+        <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {CARDS.map((card, index) => (
-            <li key={card.title} data-rise="" className="lift rounded-card border border-border bg-white p-8 sm:p-10">
-              <span aria-hidden="true" className="block font-serif text-[16px] text-text-muted">
+            <li key={card.title} className="lift rounded-card border border-border bg-white p-8 sm:p-10">
+              <span aria-hidden="true" className="block text-[14px] font-medium text-text-muted">
                 0{index + 1}
               </span>
-              <h3 className="display mt-10 text-[44px]">{card.title}</h3>
+              <h3 className="display mt-10 text-[32px]">{card.title}</h3>
               <p className="mt-3 text-[16px] leading-relaxed text-text-muted">{card.body}</p>
             </li>
           ))}
@@ -198,7 +182,7 @@ export default function HomePage() {
       {/* 5. One app for the whole job */}
       <section aria-labelledby="one-app-title" className="bg-sidebar py-24 md:py-32">
         <div className="mx-auto max-w-page px-5 sm:px-8">
-          <Split id="one-app-title" text="One app for the whole job." className={sectionTitle} />
+          <h2 id="one-app-title" className={sectionTitle}>One app for the whole job.</h2>
           <div className="mt-16 flex flex-col gap-6 md:mt-20 md:gap-8">
             {PANELS.map((panel, index) => {
               const phoneFirst = index % 2 === 1;
@@ -210,8 +194,8 @@ export default function HomePage() {
                 >
                   <div className={phoneFirst ? "md:order-2" : ""}>
                     <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-text-muted">{panel.eyebrow}</p>
-                    <Split as="h3" id={`panel-${index}`} text={panel.title} className="display mt-4 max-w-[460px] text-[40px] sm:text-[52px]" />
-                    <p data-rise="" className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-text-muted">
+                    <h3 id={`panel-${index}`} className="display mt-4 max-w-[460px] text-[28px] sm:text-[34px]">{panel.title}</h3>
+                    <p className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-text-muted">
                       {panel.body}
                     </p>
                     <a href={panel.more} aria-label={panel.moreLabel} className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-text-primary">
@@ -220,8 +204,8 @@ export default function HomePage() {
                     </a>
                   </div>
                   <div className={`flex justify-center ${phoneFirst ? "md:order-1" : ""}`}>
-                    <div data-panel="" data-tilt={panel.tilt} className="w-[clamp(200px,24vw,290px)]">
-                      <Phone screen={panel.screen} screenData sizes="(min-width: 1200px) 290px, (min-width: 768px) 24vw, 200px" />
+                    <div className="w-[clamp(200px,24vw,290px)]">
+                      <Phone screen={panel.screen} sizes="(min-width: 1200px) 290px, (min-width: 768px) 24vw, 200px" />
                     </div>
                   </div>
                 </article>
@@ -233,9 +217,9 @@ export default function HomePage() {
 
       {/* 6. Phone and computer */}
       <section aria-labelledby="devices-title" className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
-        <Split id="devices-title" text={"Works on your phone.\nWorks on your computer."} className={`${sectionTitle} mx-auto max-w-[900px]`} />
-        <div data-stagger="" className="mt-16 grid items-end gap-16 md:mt-20 md:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] md:gap-12">
-          <div data-rise="">
+        <h2 id="devices-title" className={`${sectionTitle} mx-auto max-w-[900px]`}>Works on your phone.<br />Works on your computer.</h2>
+        <div className="mt-16 grid items-end gap-16 md:mt-20 md:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] md:gap-12">
+          <div>
             <div className="mx-auto w-[clamp(200px,22vw,270px)]">
               <Phone screen="home" sizes="(min-width: 1200px) 270px, (min-width: 768px) 22vw, 200px" />
             </div>
@@ -245,7 +229,7 @@ export default function HomePage() {
               points={["Create jobs, send documents and request payments from the job site.", "Sign with your saved signature in one tap."]}
             />
           </div>
-          <div data-rise="">
+          <div>
             <BrowserFrame
               src="/screens/home.png"
               width={2560}
@@ -266,15 +250,14 @@ export default function HomePage() {
       <section aria-labelledby="setup-title" className="bg-sidebar py-24 md:py-32">
         <div className="mx-auto grid max-w-page items-center gap-16 px-5 sm:px-8 md:grid-cols-2">
           <div>
-            <Split id="setup-title" text="Get set up in 5 minutes." className="display text-[44px] sm:text-[60px]" />
-            <ol data-draw-track="" className="relative mt-12 flex flex-col gap-10">
-              <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-px bg-control-border" />
-              <span aria-hidden="true" data-draw="" className="absolute bottom-6 left-[19px] top-6 w-px origin-top bg-accent" />
+            <h2 id="setup-title" className="display text-[30px] sm:text-[38px] lg:text-[44px]">Get set up in 5 minutes.</h2>
+            <ol className="relative mt-12 flex flex-col gap-10">
+              <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-px bg-accent" />
               {STEPS.map((step, index) => (
-                <li key={step.title} data-rise="" className="relative flex gap-6">
+                <li key={step.title} className="relative flex gap-6">
                   <span
                     aria-hidden="true"
-                    className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-control-border bg-sidebar font-serif text-[20px] text-text-primary"
+                    className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-control-border bg-sidebar text-[17px] font-semibold text-text-primary"
                   >
                     {index + 1}
                   </span>
@@ -290,8 +273,8 @@ export default function HomePage() {
             </ol>
           </div>
           <div className="flex justify-center">
-            <div data-panel="" data-tilt="5" className="w-[clamp(200px,24vw,290px)]">
-              <Phone screen="addFields" screenData sizes="(min-width: 1200px) 290px, (min-width: 768px) 24vw, 200px" />
+            <div className="w-[clamp(200px,24vw,290px)]">
+              <Phone screen="addFields" sizes="(min-width: 1200px) 290px, (min-width: 768px) 24vw, 200px" />
             </div>
           </div>
         </div>
@@ -300,11 +283,10 @@ export default function HomePage() {
       {/* 8. Pricing teaser */}
       <section aria-labelledby="price-title" className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
         <div
-          data-rise=""
           className="flex flex-col items-start justify-between gap-10 rounded-[32px] border border-border bg-white p-8 sm:p-12 md:flex-row md:items-end lg:p-16"
         >
           <div>
-            <Split id="price-title" text="Start free." className="display text-[56px] sm:text-[80px]" />
+            <h2 id="price-title" className="display text-[30px] sm:text-[38px] lg:text-[44px]">Start free.</h2>
             <p className="mt-4 text-[18px] text-text-muted">
               Pro from <span className="font-medium text-text-primary">{price(PLANS.pro.baseCents)}/mo</span>, with a {TRIAL_DAYS}-day free trial.
             </p>
@@ -323,10 +305,10 @@ export default function HomePage() {
 
       {/* 9. FAQ */}
       <section aria-labelledby="faq-title" className="mx-auto max-w-[860px] px-5 pb-24 sm:px-8 md:pb-32">
-        <Split id="faq-title" text="Questions" className={sectionTitle} />
-        <div data-stagger="" className="mt-12 border-t border-border">
+        <h2 id="faq-title" className={sectionTitle}>Questions</h2>
+        <div className="mt-12 border-t border-border">
           {FAQ.map((item) => (
-            <details key={item.id} id={item.id} data-rise="" className="border-b border-border">
+            <details key={item.id} id={item.id} className="border-b border-border">
               <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[18px] font-medium sm:text-[20px]">
                 {item.q}
                 <span aria-hidden="true" className="faq-plus relative size-4 shrink-0">
@@ -343,12 +325,8 @@ export default function HomePage() {
       {/* 10. Closing */}
       <section aria-labelledby="closing-title" className="border-t border-border">
         <div className="mx-auto max-w-page px-5 py-28 text-center sm:px-8 md:py-40">
-          <Split
-            id="closing-title"
-            text={"Ready when your\nnext job is."}
-            className="display mx-auto max-w-[900px] text-[52px] sm:text-[84px] lg:text-[104px]"
-          />
-          <div data-rise="" className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <h2 id="closing-title" className="display mx-auto max-w-[900px] text-[30px] sm:text-[38px] lg:text-[44px]">Ready when your<br />next job is.</h2>
+          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href={APP_URL} size="lg">
               Get started
             </ButtonLink>

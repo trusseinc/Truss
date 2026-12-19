@@ -31,7 +31,6 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
       },
       borderRadius: {
         control: "8px",

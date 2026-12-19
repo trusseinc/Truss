@@ -103,7 +103,7 @@ export function Header() {
                 <Link
                   href={tab.href}
                   aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`block rounded-control px-1 py-3 font-serif text-[30px] leading-tight ${isActive(tab.href) ? "text-text-primary" : "text-text-muted"}`}
+                  className={`block rounded-control px-1 py-3 text-[28px] font-bold leading-tight tracking-[-0.035em] ${isActive(tab.href) ? "text-text-primary" : "text-text-muted"}`}
                 >
                   {tab.label}
                 </Link>

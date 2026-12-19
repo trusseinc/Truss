@@ -23,19 +23,15 @@ function openTarget(target: HTMLElement) {
 }
 
 /**
- * Every page's motion, in one place. Pages mark what moves with data attributes and stay plain
- * server-rendered HTML; this runs once per page:
+ * The site's scripted motion, in one place. Text never animates: it is simply there.
  *
  * - smooth scrolling (Lenis) driving GSAP's ScrollTrigger, and in-page links scrolled smoothly;
- * - the hero: badge, then the headline line by line, subline and buttons, then the phones rising
- *   80 px into their tilt with a gentle spring, the cloud settling in size; on scroll the phones drift apart
- *   and up at different speeds and the cloud grows a little;
- * - `data-split` headings rise word by word; `data-rise` blocks rise and fade, in sequence inside a
- *   `data-stagger` group; `data-draw` lines draw down with the scroll;
- * - `data-panel` phones scale from 0.92 and straighten as they reach the middle of the screen, while
- *   their `data-panel-screen` scrolls a little.
+ * - Home's hero phones: they rise 24 px into their tilt with a gentle spring as the page loads, and on
+ *   scroll they drift apart and up at different speeds (never down, so they stay where they are at
+ *   the top of the page).
  *
- * Transform and opacity only. With reduce-motion: no smooth scrolling and nothing moves.
+ * The cloud's slow drift, hovers, the Team page's cards and the Pricing switch are CSS or their own
+ * components. Transform and opacity only. With reduce-motion: no smooth scrolling and nothing moves.
  */
 export function MotionRoot() {
   const pathname = usePathname();
@@ -96,11 +92,7 @@ export function MotionRoot() {
     const ctx = gsap.context(() => {});
     try {
       ctx.add(() => {
-        hero();
-        splits();
-        rises();
-        lines();
-        panels();
+        heroPhones();
       });
       root.dataset.motion = "on";
     } catch (error) {
@@ -131,120 +123,30 @@ export function MotionRoot() {
 const all = <T extends Element = HTMLElement>(selector: string, scope: ParentNode = document) =>
   Array.from(scope.querySelectorAll<T & HTMLElement>(selector));
 
-function hero() {
+function heroPhones() {
   const section = document.querySelector<HTMLElement>("[data-hero]");
   if (!section) return;
-  const badge = all("[data-hero-in='badge']", section);
-  const lineEls = all("[data-hero-line]", section);
-  const after = all("[data-hero-in='sub'], [data-hero-in='cta']", section);
   const phones = all("[data-hero-phone]", section);
-  const cloud = all("[data-hero-cloud]", section);
+  gsap.fromTo(
+    phones,
+    { y: 24, rotation: 0, opacity: 0 },
+    {
+      y: 0,
+      rotation: (_i: number, el: HTMLElement) => Number(el.dataset.tilt ?? 0),
+      opacity: 1,
+      duration: 1.6,
+      delay: 0.15,
+      stagger: 0.12,
+      ease: "elastic.out(1, 0.85)",
+    },
+  );
 
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
-  tl.fromTo(badge, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
-    .fromTo(lineEls, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07 }, "-=0.45")
-    .fromTo(after, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07 }, "-=0.6")
-    .fromTo(
-      phones,
-      { y: 80, rotation: 0, opacity: 0 },
-      {
-        y: 0,
-        rotation: (_i: number, el: HTMLElement) => Number(el.dataset.tilt ?? 0),
-        opacity: 1,
-        duration: 1.6,
-        stagger: 0.12,
-        ease: "elastic.out(1, 0.85)",
-      },
-      "-=0.55",
-    )
-    // The cloud is the largest thing on screen, so it shows at once (it is the page's first big
-    // paint) and only settles in size.
-    .fromTo(cloud, { scale: 0.94 }, { scale: 1, duration: 2, ease: "power2.out" }, "<-0.1");
-
-  // On scroll: the phones drift apart and up at their own speeds; the cloud grows a little.
+  // On scroll: the phones drift apart and up at their own speeds. At the top of the page (progress 0)
+  // they sit exactly where the layout puts them.
   const scrub = { trigger: section, start: "top top", end: "bottom top", scrub: true };
   for (const drift of all("[data-hero-drift]", section)) {
     const side = drift.dataset.heroDrift === "left" ? -1 : 1;
     const speed = Number(drift.dataset.speed ?? 1);
     gsap.to(drift, { x: side * 70 * speed, y: -140 * speed, ease: "none", scrollTrigger: scrub });
-  }
-  const grow = section.querySelector("[data-hero-cloud-scale]");
-  if (grow) gsap.to(grow, { scale: 1.12, ease: "none", scrollTrigger: scrub });
-}
-
-function splits() {
-  for (const heading of all("[data-split]")) {
-    const words = all(".split-word", heading);
-    gsap.fromTo(
-      words,
-      { yPercent: 110, opacity: 0 },
-      {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "expo.out",
-        stagger: 0.05,
-        scrollTrigger: { trigger: heading, start: "top 88%", once: true },
-      },
-    );
-  }
-}
-
-function rises() {
-  const grouped = new Set<HTMLElement>();
-  for (const group of all("[data-stagger]")) {
-    const items = all("[data-rise]", group);
-    items.forEach((item) => grouped.add(item));
-    gsap.fromTo(
-      items,
-      { y: 32, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-        stagger: 0.1,
-        clearProps: "transform",
-        scrollTrigger: { trigger: group, start: "top 86%", once: true },
-      },
-    );
-  }
-  for (const item of all("[data-rise]")) {
-    if (grouped.has(item)) continue;
-    gsap.fromTo(
-      item,
-      { y: 32, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: item, start: "top 88%", once: true } },
-    );
-  }
-}
-
-function lines() {
-  for (const line of all("[data-draw]")) {
-    const track = line.closest<HTMLElement>("[data-draw-track]") ?? line;
-    gsap.fromTo(
-      line,
-      { scaleY: 0 },
-      { scaleY: 1, ease: "none", transformOrigin: "top center", scrollTrigger: { trigger: track, start: "top 70%", end: "bottom 60%", scrub: 0.5 } },
-    );
-  }
-}
-
-function panels() {
-  for (const phone of all("[data-panel]")) {
-    const tilt = Number(phone.dataset.tilt ?? -6);
-    gsap.fromTo(
-      phone,
-      { scale: 0.92, rotation: tilt },
-      { scale: 1, rotation: 0, ease: "none", scrollTrigger: { trigger: phone, start: "top bottom", end: "center center", scrub: 0.6 } },
-    );
-    const screen = phone.querySelector("[data-panel-screen]");
-    if (screen) {
-      gsap.fromTo(
-        screen,
-        { yPercent: 2.5, scale: 1.06 },
-        { yPercent: -2.5, scale: 1.06, ease: "none", scrollTrigger: { trigger: phone, start: "top bottom", end: "bottom top", scrub: true } },
-      );
-    }
   }
 }

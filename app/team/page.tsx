@@ -39,7 +39,7 @@ const FOUNDERS = [
 
 /**
  * The founders as two instant photos under a big headline. All motion is CSS (globals.css, "Team
- * page"): the heading rises in, then the cards drop into their tilt one after the other; hover
+ * page"): the text is simply there, and the cards drop into their tilt one after the other; hover
  * straightens a card and lifts it. With reduce-motion everything is simply there, and without
  * script the page is the same.
  */
@@ -56,18 +56,18 @@ export default function TeamPage() {
       <div className="text-center">
         <h1
           id="team-title"
-          className="rise-in font-sans text-[48px] font-bold leading-none tracking-[-0.04em] text-wordmark sm:text-[88px]"
+          className="display text-[40px] text-wordmark sm:text-[52px] lg:text-[64px]"
         >
           Built by people <br className="hidden sm:inline" />
           you can trust.
         </h1>
-        <p className="rise-in mt-6 text-[18px] text-text-muted sm:text-[20px]" style={{ "--delay": "80ms" } as CSSProperties}>
+        <p className="mt-6 text-[18px] text-text-muted sm:text-[20px]">
           The founders of Truss.
         </p>
-        <p className="rise-in mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-text-muted" style={{ "--delay": "120ms" } as CSSProperties}>
+        <p className="mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-text-muted">
           {SUMMARY}
         </p>
-        <div className="rise-in mt-8" style={{ "--delay": "160ms" } as CSSProperties}>
+        <div className="mt-8">
           <ButtonLink href={APP_URL} size="lg">
             Get started
           </ButtonLink>
@@ -79,7 +79,7 @@ export default function TeamPage() {
           <li key={person.name} className="w-full max-w-[290px] sm:max-w-[330px]">
             <div
               className="card-drop"
-              style={{ "--delay": `${450 + index * 150}ms`, "--extra": `${person.tilt * 3}deg` } as CSSProperties}
+              style={{ "--delay": `${150 + index * 150}ms`, "--extra": `${person.tilt * 3}deg` } as CSSProperties}
             >
               <figure className="snapshot" style={{ "--tilt": `${person.tilt}deg` } as CSSProperties}>
                 {person.tape && <span aria-hidden="true" className="tape" />}

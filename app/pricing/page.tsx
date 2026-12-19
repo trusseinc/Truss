@@ -3,7 +3,6 @@ import { PlanCards } from "./PlanCards";
 import { CheckIcon, DashIcon } from "@/components/Icons";
 import { ButtonLink } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
-import { Split } from "@/components/Split";
 import { SUMMARY, breadcrumbSchema, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { APP_URL, CONTACT_EMAIL, TERMS_URL } from "@/lib/links";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
@@ -71,11 +70,11 @@ export default function PricingPage() {
       />
       <section className="mx-auto max-w-page px-5 pb-24 pt-12 sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-[720px] text-center">
-          <Split as="h1" onLoad text="Pricing" className="display text-[64px] sm:text-[96px]" />
-          <p data-rise="" className="mt-5 text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
+          <h1 className="display text-[40px] sm:text-[52px] lg:text-[64px]">Pricing</h1>
+          <p className="mt-5 text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
             Start free. Pro and Business add unlimited documents, change orders, teammates and your public profile page.
           </p>
-          <p data-rise="" className="mx-auto mt-6 max-w-[620px] text-[15px] leading-relaxed text-text-muted">
+          <p className="mx-auto mt-6 max-w-[620px] text-[15px] leading-relaxed text-text-muted">
             {SUMMARY}
           </p>
         </div>
@@ -88,8 +87,8 @@ export default function PricingPage() {
 
       <section aria-labelledby="compare-title" className="bg-sidebar">
         <div className="mx-auto max-w-page px-5 py-24 sm:px-8 md:py-32">
-          <Split id="compare-title" text="Compare plans" className="display text-center text-[44px] sm:text-[60px] lg:text-[72px]" />
-          <div data-rise="" className="relative mt-14 overflow-x-auto rounded-card border border-border bg-white">
+          <h2 id="compare-title" className="display text-center text-[30px] sm:text-[38px] lg:text-[44px]">Compare plans</h2>
+          <div className="relative mt-14 overflow-x-auto rounded-card border border-border bg-white">
             <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
               <caption className="sr-only">What each plan includes</caption>
               <thead>
@@ -98,7 +97,7 @@ export default function PricingPage() {
                     <span className="sr-only">Feature</span>
                   </th>
                   {COLUMNS.map((column) => (
-                    <th key={column} scope="col" className="px-6 py-5 font-serif text-[22px] font-normal">
+                    <th key={column} scope="col" className="px-6 py-5 text-[18px] font-semibold">
                       {column}
                     </th>
                   ))}
@@ -132,10 +131,10 @@ export default function PricingPage() {
 
       <section aria-labelledby="faq-title">
         <div className="mx-auto max-w-[860px] px-5 py-24 sm:px-8 md:py-32">
-          <Split id="faq-title" text="Questions" className="display text-center text-[44px] sm:text-[60px] lg:text-[72px]" />
-          <div data-stagger="" className="mt-12 border-t border-border">
+          <h2 id="faq-title" className="display text-center text-[30px] sm:text-[38px] lg:text-[44px]">Questions</h2>
+          <div className="mt-12 border-t border-border">
             {FAQ.map((item) => (
-              <details key={item.q} data-rise="" className="border-b border-border">
+              <details key={item.q} className="border-b border-border">
                 <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[18px] font-medium sm:text-[20px]">
                   {item.q}
                   <span aria-hidden="true" className="faq-plus relative size-4 shrink-0">
@@ -154,7 +153,7 @@ export default function PricingPage() {
             </a>
             .
           </p>
-          <div data-rise="" className="mt-12 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <ButtonLink href={APP_URL} size="lg">
               Get started free
             </ButtonLink>
