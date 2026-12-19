@@ -113,7 +113,7 @@ export default function HomePage() {
       <JsonLd data={[softwareSchema(), faqSchema(FAQ, "/")]} />
       {/* 2. Hero */}
       <section data-hero="" aria-labelledby="hero-title" className="relative overflow-x-clip">
-        <div className="mx-auto max-w-page px-5 pt-10 text-center sm:px-8 sm:pt-16">
+        <div className="mx-auto max-w-page px-5 pt-8 text-center sm:px-8 sm:pt-12">
           <p
             data-hero-in="badge"
             className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-[14px] font-medium text-text-primary shadow-card"
@@ -121,7 +121,7 @@ export default function HomePage() {
             <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
             {APP_STORE_URL ? "Now on the App Store" : "Now on the web"}
           </p>
-          <h1 id="hero-title" className="display mx-auto mt-7 max-w-[980px] text-[52px] sm:text-[80px] lg:text-[100px]">
+          <h1 id="hero-title" className="display mx-auto mt-5 max-w-[980px] text-[52px] !leading-none sm:text-[64px] lg:text-[72px]">
             <span data-hero-line="" className="block">
               Sign. Get paid.
             </span>
@@ -129,10 +129,10 @@ export default function HomePage() {
               Keep the job moving.
             </span>
           </h1>
-          <p data-hero-in="sub" className="mx-auto mt-6 max-w-[560px] text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
+          <p data-hero-in="sub" className="mx-auto mt-5 max-w-[700px] text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
             {DESCRIPTION}
           </p>
-          <div data-hero-in="cta" className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div data-hero-in="cta" className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href={APP_URL} size="lg">
               Get started
             </ButtonLink>
@@ -140,10 +140,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-14 max-w-[1100px] px-5 pb-24 sm:mt-20 sm:pb-32">
+        <div className="relative mx-auto mt-10 max-w-[1100px] px-5 pb-24 sm:pb-32">
           <HeroCloud className="absolute -bottom-[6%] -left-[30%] -right-[30%] top-[-12%] sm:-left-[8%] sm:-right-[8%]" />
           <div className="relative flex items-start justify-center">
-            <div data-hero-drift="left" data-speed="0.7" className="relative z-10 w-[clamp(168px,25vw,300px)]">
+            <div data-hero-drift="left" data-speed="0.7" className="relative z-10 w-[min(clamp(168px,25vw,300px),clamp(200px,29vh,320px))]">
               <div data-hero-phone="" data-tilt="-8" style={{ transform: "rotate(-8deg)" }}>
                 <Phone screen="home" priority sizes="(min-width: 1200px) 300px, 25vw" />
               </div>
@@ -151,7 +151,7 @@ export default function HomePage() {
             <div
               data-hero-drift="right"
               data-speed="1.2"
-              className="relative -ml-[clamp(30px,4vw,56px)] mt-[clamp(28px,5vw,64px)] w-[clamp(168px,25vw,300px)]"
+              className="relative -ml-[clamp(30px,4vw,56px)] mt-[clamp(20px,3vh,40px)] w-[min(clamp(168px,25vw,300px),clamp(200px,29vh,320px))]"
             >
               <div data-hero-phone="" data-tilt="6" style={{ transform: "rotate(6deg)" }}>
                 <Phone screen="job" priority sizes="(min-width: 1200px) 300px, 25vw" />
