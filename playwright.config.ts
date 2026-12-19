@@ -16,12 +16,14 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
   },
   projects: [
-    { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: desktop } },
-    { name: "chromium-390", use: { ...devices["Desktop Chrome"], viewport: phone, isMobile: true, hasTouch: true } },
-    { name: "webkit-1440", use: { ...devices["Desktop Safari"], viewport: desktop } },
-    { name: "webkit-390", use: { ...devices["iPhone 13"] } },
-    { name: "firefox-1440", use: { ...devices["Desktop Firefox"], viewport: desktop } },
-    { name: "firefox-390", use: { ...devices["Desktop Firefox"], viewport: phone } },
+    // The content pages' words, checked without a browser.
+    { name: "content", testMatch: /content\.spec\.ts/ },
+    { name: "chromium-1440", testIgnore: /content\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: desktop } },
+    { name: "chromium-390", testIgnore: /content\.spec\.ts/, use: { ...devices["Desktop Chrome"], viewport: phone, isMobile: true, hasTouch: true } },
+    { name: "webkit-1440", testIgnore: /content\.spec\.ts/, use: { ...devices["Desktop Safari"], viewport: desktop } },
+    { name: "webkit-390", testIgnore: /content\.spec\.ts/, use: { ...devices["iPhone 13"] } },
+    { name: "firefox-1440", testIgnore: /content\.spec\.ts/, use: { ...devices["Desktop Firefox"], viewport: desktop } },
+    { name: "firefox-390", testIgnore: /content\.spec\.ts/, use: { ...devices["Desktop Firefox"], viewport: phone } },
   ],
   webServer: {
     command: `npx next start -p ${PORT}`,

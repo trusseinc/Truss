@@ -263,7 +263,6 @@ details[open] .faq-plus span:last-child {
   html:not([data-motion]) [data-hero-in],
   html:not([data-motion]) [data-hero-line],
   html:not([data-motion]) [data-hero-phone],
-  html:not([data-motion]) [data-hero-cloud],
   html:not([data-motion]) [data-split] .split-word,
   html:not([data-motion]) [data-rise] {
     opacity: 0;
@@ -335,7 +334,16 @@ details[open] .faq-plus span:last-child {
     transform: translateY(-40px) rotate(var(--extra, 0deg));
   }
 }
+/* A top-of-page Split heading (<Split onLoad>): the words rise in turn, 50 ms apart. */
+@keyframes word-in {
+  from {
+    transform: translateY(110%);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .word-in {
+    animation: word-in 1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 50ms) both;
+  }
   .rise-in {
     animation: rise-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both;
   }

@@ -28,7 +28,7 @@ function openTarget(target: HTMLElement) {
  *
  * - smooth scrolling (Lenis) driving GSAP's ScrollTrigger, and in-page links scrolled smoothly;
  * - the hero: badge, then the headline line by line, subline and buttons, then the phones rising
- *   80 px into their tilt with a gentle spring, the cloud fading in; on scroll the phones drift apart
+ *   80 px into their tilt with a gentle spring, the cloud settling in size; on scroll the phones drift apart
  *   and up at different speeds and the cloud grows a little;
  * - `data-split` headings rise word by word; `data-rise` blocks rise and fade, in sequence inside a
  *   `data-stagger` group; `data-draw` lines draw down with the scroll;
@@ -157,7 +157,9 @@ function hero() {
       },
       "-=0.55",
     )
-    .fromTo(cloud, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 2, ease: "power2.out" }, "<-0.1");
+    // The cloud is the largest thing on screen, so it shows at once (it is the page's first big
+    // paint) and only settles in size.
+    .fromTo(cloud, { scale: 0.94 }, { scale: 1, duration: 2, ease: "power2.out" }, "<-0.1");
 
   // On scroll: the phones drift apart and up at their own speeds; the cloud grows a little.
   const scrub = { trigger: section, start: "top top", end: "bottom top", scrub: true };

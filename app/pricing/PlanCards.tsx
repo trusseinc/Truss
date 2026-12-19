@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/Buttons";
 import { CheckIcon } from "@/components/Icons";
+import { StretchySegmented } from "@/components/StretchySegmented";
 import { APP_URL, ENTERPRISE_MAILTO } from "@/lib/links";
-import { EASE_OUT, prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, perMonthCents, price, type Interval, type PlanTerms } from "@/lib/plans";
 
 /** The Monthly / Yearly switch and the four plan cards. Every plan button goes to the app. */
@@ -14,27 +15,15 @@ export function PlanCards() {
   return (
     <div className="mt-10">
       <div className="flex justify-center">
-        {/* Two equal halves, so the white pill only slides (transform) between them. */}
-        <div role="group" aria-label="Billing period" className="relative inline-grid grid-cols-2 rounded-full border border-border bg-white p-1">
-          <span
-            aria-hidden="true"
-            className="absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-full bg-ink transition-transform duration-300 motion-reduce:transition-none"
-            style={{ transform: interval === "yearly" ? "translateX(100%)" : "none", transitionTimingFunction: EASE_OUT }}
-          />
-          {(["monthly", "yearly"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={interval === value}
-              onClick={() => setBilling(value)}
-              className={`relative h-10 rounded-full px-5 text-[15px] transition-colors duration-200 ${
-                interval === value ? "font-medium text-on-ink" : "text-text-muted hover:text-text-primary"
-              }`}
-            >
-              {value === "monthly" ? "Monthly" : `Yearly, save ${YEARLY_DISCOUNT_PERCENT}%`}
-            </button>
-          ))}
-        </div>
+        <StretchySegmented
+          label="Billing period"
+          value={interval}
+          onChange={setBilling}
+          options={[
+            { value: "monthly", label: "Monthly" },
+            { value: "yearly", label: `Yearly, save ${YEARLY_DISCOUNT_PERCENT}%` },
+          ]}
+        />
       </div>
 
       <ul data-stagger="" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

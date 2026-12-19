@@ -2,17 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/Buttons";
+import { JsonLd } from "@/components/JsonLd";
 import { APP_URL } from "@/lib/links";
+import { SUMMARY, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
-  "The Truss team: Devan Labbe, CEO, co-founder of TMD Remodeling in Salem, Massachusetts, and Shiwaum Khera, CTO, at Harvard University studying Statistics & Biology.";
+  "Meet the founders of Truss: Devan Labbe, CEO, co-founder of TMD Remodeling in Salem, MA, and Shiwaum Khera, CTO, at Harvard University.";
 
-export const metadata: Metadata = {
-  title: "Team",
-  description: DESCRIPTION,
-  alternates: { canonical: "/team" },
-  openGraph: { title: "Team - Truss", description: DESCRIPTION, url: "/team" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Truss Team: Founders Devan Labbe and Shiwaum Khera", description: DESCRIPTION, path: "/team" });
 
 // Only these facts. Devan first, then Shiwaum.
 const FOUNDERS = [
@@ -48,6 +45,13 @@ const FOUNDERS = [
  */
 export default function TeamPage() {
   return (
+    <>
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Team", path: "/team" },
+      ])}
+    />
     <section aria-labelledby="team-title" className="overflow-x-clip px-5 pb-28 pt-16 sm:px-8 sm:pt-24 md:pb-36">
       <div className="text-center">
         <h1
@@ -59,6 +63,9 @@ export default function TeamPage() {
         </h1>
         <p className="rise-in mt-6 text-[18px] text-text-muted sm:text-[20px]" style={{ "--delay": "80ms" } as CSSProperties}>
           The founders of Truss.
+        </p>
+        <p className="rise-in mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-text-muted" style={{ "--delay": "120ms" } as CSSProperties}>
+          {SUMMARY}
         </p>
         <div className="rise-in mt-8" style={{ "--delay": "160ms" } as CSSProperties}>
           <ButtonLink href={APP_URL} size="lg">
@@ -105,5 +112,6 @@ export default function TeamPage() {
         ))}
       </ul>
     </section>
+    </>
   );
 }

@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import { PlanCards } from "./PlanCards";
 import { CheckIcon, DashIcon } from "@/components/Icons";
 import { ButtonLink } from "@/components/Buttons";
+import { JsonLd } from "@/components/JsonLd";
 import { Split } from "@/components/Split";
+import { SUMMARY, breadcrumbSchema, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { APP_URL, CONTACT_EMAIL, TERMS_URL } from "@/lib/links";
 import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
 
-const DESCRIPTION = `Truss plans: Free, Pro at ${price(PLANS.pro.baseCents)} a month and Business at ${price(PLANS.business.baseCents)} a month, with ${YEARLY_DISCOUNT_PERCENT}% off yearly. Card and bank payments carry the ${PLATFORM_FEE_PERCENT}% Truss fee plus Stripe's fees.`;
+const DESCRIPTION = `Truss pricing: Free, Pro at ${price(PLANS.pro.baseCents)} a month and Business at ${price(PLANS.business.baseCents)} a month, ${YEARLY_DISCOUNT_PERCENT}% off yearly. Card and bank payments: ${PLATFORM_FEE_PERCENT}% Truss fee plus Stripe fees.`;
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description: DESCRIPTION,
-  alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing - Truss", description: DESCRIPTION, url: "/pricing" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Truss Pricing: Free, Pro and Business Plans", description: DESCRIPTION, path: "/pricing" });
 
 type Cell = string | boolean;
 
@@ -32,7 +29,7 @@ const ROWS: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
 const COLUMNS = ["Free", "Pro", "Business", "Enterprise"] as const;
 
 // Answers from the code and the Terms (pay.trusspayroll.com/terms, section 5) only.
-const FAQ: { q: string; a: React.ReactNode }[] = [
+const FAQ: { q: string; a: string }[] = [
   {
     q: "Is there a free trial?",
     a: `Yes. New Pro and Business subscriptions, monthly or yearly, start with a ${TRIAL_DAYS}-day free trial. A payment method is collected when you start, and the first charge happens when the trial ends unless you cancel before then.`,
@@ -62,11 +59,24 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Pricing", path: "/pricing" },
+          ]),
+          softwareSchema(),
+          faqSchema(FAQ, "/pricing"),
+        ]}
+      />
       <section className="mx-auto max-w-page px-5 pb-24 pt-12 sm:px-8 sm:pt-20">
         <div className="mx-auto max-w-[720px] text-center">
-          <Split as="h1" text="Pricing" className="display text-[64px] sm:text-[96px]" />
+          <Split as="h1" onLoad text="Pricing" className="display text-[64px] sm:text-[96px]" />
           <p data-rise="" className="mt-5 text-[18px] leading-relaxed text-text-muted sm:text-[20px]">
             Start free. Pro and Business add unlimited documents, change orders, teammates and your public profile page.
+          </p>
+          <p data-rise="" className="mx-auto mt-6 max-w-[620px] text-[15px] leading-relaxed text-text-muted">
+            {SUMMARY}
           </p>
         </div>
         <PlanCards />

@@ -5,7 +5,9 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MotionRoot } from "@/components/MotionRoot";
-import { SITE_URL } from "@/lib/links";
+import { JsonLd } from "@/components/JsonLd";
+import { BING_VERIFICATION, GSC_VERIFICATION, SITE_URL } from "@/lib/links";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 // Both fonts are bundled when the site is built and served from this site (no request to Google
 // from the browser). Figtree for text, buttons and the Wordmark; Instrument Serif for headlines.
@@ -18,6 +20,16 @@ export const metadata: Metadata = {
   applicationName: "Truss",
   openGraph: { type: "website", siteName: "Truss", locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  // Search Console and Bing Webmaster site verification, from NEXT_PUBLIC_GSC_VERIFICATION and
+  // NEXT_PUBLIC_BING_VERIFICATION (config, not secret). Each tag is left out while its setting is empty.
+  ...(GSC_VERIFICATION || BING_VERIFICATION
+    ? {
+        verification: {
+          ...(GSC_VERIFICATION ? { google: GSC_VERIFICATION } : {}),
+          ...(BING_VERIFICATION ? { other: { "msvalidate.01": BING_VERIFICATION } } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -37,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {/* Moving between tabs crossfades the page (200 ms, none with reduce-motion: globals.css). */}

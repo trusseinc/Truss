@@ -1,4 +1,5 @@
-import { expect, test as base, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test, watchErrors } from "./fixtures";
 
 // Every page, reached both ways: a click in the site's navigation (a client-side page change) and
 // a direct load. Each must show its content with no page error, no console error and never the
@@ -9,33 +10,6 @@ const PAGES = [
   { path: "/pricing", link: "Pricing", from: "/", heading: /^Pricing$/ },
   { path: "/team", link: "Team", from: "/", heading: /Built by people\s*you can trust\./ },
 ] as const;
-
-// The site's Content-Security-Policy ends with upgrade-insecure-requests. WebKit applies that to
-// http://localhost as well and asks for every script and image over https, which this local server
-// does not speak (on the real https site it changes nothing). So pages here get the same policy
-// without that one directive; everything else in it stays enforced.
-const test = base.extend({
-  page: async ({ page }, provide) => {
-    await page.route("**/*", async (route) => {
-      if (route.request().resourceType() !== "document") return route.fallback();
-      const response = await route.fetch();
-      const headers = response.headers();
-      const csp = headers["content-security-policy"];
-      if (csp) headers["content-security-policy"] = csp.replace(/;\s*upgrade-insecure-requests/, "");
-      await route.fulfill({ response, headers });
-    });
-    await provide(page);
-  },
-});
-
-function watchErrors(page: Page) {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(`console.error: ${message.text()}`);
-  });
-  return errors;
-}
 
 async function clickNav(page: Page, label: string, path: string) {
   const width = page.viewportSize()?.width ?? 1440;

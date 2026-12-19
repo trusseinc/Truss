@@ -5,20 +5,17 @@ import { BrowserFrame } from "@/components/BrowserFrame";
 import { ButtonLink } from "@/components/Buttons";
 import { HeroCloud } from "@/components/HeroCloud";
 import { Phone } from "@/components/Phone";
+import { JsonLd } from "@/components/JsonLd";
 import { Split } from "@/components/Split";
+import { SUMMARY, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { ArrowRightIcon, CardIcon, ChangeOrderIcon, LaptopIcon, PhoneIcon, SignatureIcon } from "@/components/Icons";
 import { APP_STORE_URL, APP_URL } from "@/lib/links";
 import { PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, price } from "@/lib/plans";
 
 const DESCRIPTION =
-  "Online signatures, payment requests and change orders for contractors, on your phone and your computer.";
+  "Send estimates, contracts and change orders for e-signature, invoice clients and get paid by card or bank. The contractor app for iPhone and the web.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Truss - Sign and get paid" },
-  description: DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: { title: "Truss - Sign and get paid", description: DESCRIPTION, url: "/" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Truss: E-Signature, Invoicing and Payments for Contractors", description: DESCRIPTION, path: "/" });
 
 // Every claim below is something the iPhone app and the web app do today (checked in their code):
 // signing from a link with signers in order and a sealed PDF with its certificate; Stripe card and
@@ -113,6 +110,7 @@ const sectionTitle = "display text-center text-[44px] sm:text-[60px] lg:text-[72
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[softwareSchema(), faqSchema(FAQ, "/")]} />
       {/* 2. Hero */}
       <section data-hero="" aria-labelledby="hero-title" className="relative overflow-x-clip">
         <div className="mx-auto max-w-page px-5 pt-10 text-center sm:px-8 sm:pt-16">
@@ -163,8 +161,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Three small features */}
+      {/* 3. Three small features, after the plain-language summary every page carries. */}
       <section aria-label="What Truss does" className="mx-auto max-w-page px-5 py-16 sm:px-8 md:py-20">
+        <p data-rise="" className="mx-auto mb-14 max-w-[760px] text-center text-[19px] leading-relaxed text-text-primary sm:text-[21px]">
+          {SUMMARY}
+        </p>
         <ul data-stagger="" className="grid gap-12 border-t border-border pt-14 sm:grid-cols-3 sm:gap-10">
           {FEATURES.map((feature) => (
             <li key={feature.title} data-rise="" className="text-center sm:text-left">
