@@ -6,7 +6,7 @@ import { CheckIcon } from "@/components/Icons";
 import { StretchySegmented } from "@/components/StretchySegmented";
 import { APP_URL, ENTERPRISE_MAILTO } from "@/lib/links";
 import { prefersReducedMotion } from "@/lib/motion";
-import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, perMonthCents, price, type Interval, type PlanTerms } from "@/lib/plans";
+import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, TRIAL_NOTICE, YEARLY_DISCOUNT_PERCENT, perMonthCents, price, type Interval, type PlanTerms } from "@/lib/plans";
 
 /** The Monthly / Yearly switch and the four plan cards. Every plan button goes to the app. */
 export function PlanCards() {
@@ -123,6 +123,7 @@ function Card({
       <ButtonLink href={href} kind={featured ? "primary" : "secondary"} className="mt-6 w-full">
         {button}
       </ButtonLink>
+      {trial && <p className="mt-3 text-[13px] leading-snug text-text-muted">{TRIAL_NOTICE}</p>}
       <ul className="mt-6 flex flex-col gap-2.5 border-t border-border pt-5 text-[15px]">{children}</ul>
     </section>
   );

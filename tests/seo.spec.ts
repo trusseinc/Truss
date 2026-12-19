@@ -86,6 +86,11 @@ test.describe("every page", () => {
       expect(html, path).toContain("7-day free trial");
       expect(html, path).not.toMatch(/14-day (free )?trial/i);
     }
+    // Card required, next to the paid plans' buttons and on the pricing teaser (2026-12-19).
+    for (const path of ["/", "/pricing"]) {
+      const html = (await (await request.get(path)).text()).replace(/&#x27;|&#39;/g, "'");
+      expect(html, path).toContain("Card required. You won't be charged until your 7-day trial ends. Cancel anytime before then.");
+    }
     const ld = (await (await request.get("/")).text()).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)?.join("") ?? "";
     expect(ld).toContain("7-day free trial");
 

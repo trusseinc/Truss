@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SUMMARY, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { ArrowRightIcon, CardIcon, ChangeOrderIcon, LaptopIcon, PhoneIcon, SignatureIcon } from "@/components/Icons";
 import { APP_URL } from "@/lib/links";
-import { PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, price } from "@/lib/plans";
+import { PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, TRIAL_NOTICE, price } from "@/lib/plans";
 
 const DESCRIPTION =
   "Send estimates, contracts and change orders for e-signature, invoice clients and get paid by card or bank. The contractor app for iPhone and the web.";
@@ -99,7 +99,7 @@ const FAQ = [
   {
     id: "faq-free",
     q: "Is there a free plan?",
-    a: `Yes. Free includes 1 user, ${PLANS.free.documentsPerMonth} documents a month and unlimited invoices. Pro and Business start with a ${TRIAL_DAYS}-day free trial.`,
+    a: `Yes. Free includes 1 user, ${PLANS.free.documentsPerMonth} documents a month and unlimited invoices. Pro and Business start with a ${TRIAL_DAYS}-day free trial. ${TRIAL_NOTICE}`,
   },
 ] as const;
 
@@ -260,6 +260,7 @@ export default function HomePage() {
             <p className="mt-4 text-[18px] text-text-muted">
               Pro from <span className="font-medium text-text-primary">{price(PLANS.pro.baseCents)}/mo</span>, with a {TRIAL_DAYS}-day free trial.
             </p>
+            <p className="mt-2 text-[14px] text-text-muted">{TRIAL_NOTICE}</p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <ButtonLink href={APP_URL} size="lg">

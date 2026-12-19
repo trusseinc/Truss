@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
 import { SUMMARY, breadcrumbSchema, faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 import { APP_URL, CONTACT_EMAIL, TERMS_URL } from "@/lib/links";
-import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
+import { ENTERPRISE_ABOVE, PLANS, PLATFORM_FEE_PERCENT, TRIAL_DAYS, TRIAL_NOTICE, YEARLY_DISCOUNT_PERCENT, price } from "@/lib/plans";
 
 const DESCRIPTION = `Truss pricing: Free, Pro at ${price(PLANS.pro.baseCents)} a month and Business at ${price(PLANS.business.baseCents)} a month, ${YEARLY_DISCOUNT_PERCENT}% off yearly. Card and bank payments: ${PLATFORM_FEE_PERCENT}% Truss fee plus Stripe fees.`;
 
@@ -31,7 +31,7 @@ const COLUMNS = ["Free", "Pro", "Business", "Enterprise"] as const;
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Is there a free trial?",
-    a: `Yes. New Pro and Business subscriptions, monthly or yearly, start with a ${TRIAL_DAYS}-day free trial. A payment method is collected when you start, and the first charge happens when the trial ends unless you cancel before then.`,
+    a: `Yes. Pro and Business, monthly or yearly, start with a ${TRIAL_DAYS}-day free trial, one per company. ${TRIAL_NOTICE}`,
   },
   {
     q: "What counts toward the 3 documents a month on Free?",
