@@ -156,7 +156,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "Truss has a Free plan with 3 documents sent a month and unlimited invoices. Pro is $19.99 a month or $215.89 a year for up to 5 users, and Business is $49.99 a month or $539.89 a year for up to 100, with extra users at $9.99 a month. Card and bank payments carry a 1% Truss fee plus Stripe's processing fees, paid by you.",
+          text: "Truss has a Free plan with 3 documents sent a month and unlimited invoices. Pro is $19.99 a month or $215.89 a year for up to 5 users, and Business is $49.99 a month or $539.89 a year for up to 75, with extra users at $9.99 a month. Card and bank payments carry a 1% Truss fee plus Stripe's processing fees, paid by you.",
         },
         {
           type: "p",
@@ -192,7 +192,7 @@ const page: ContentPage = {
     },
   ],
   related: ["/compare/docusign", "/e-signature", "/pricing", "/guides/how-to-get-a-contract-signed-online", "/for/contractors"],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "A DocuSign alternative for contractors",
 };
 

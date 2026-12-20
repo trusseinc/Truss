@@ -51,7 +51,7 @@ const page: ContentPage = {
           rows: [
             ["Entry plan", "Personal: $11/month, annual commitment of $132, 1 user, 5 envelopes a month", "Free: $0, 1 user, 3 documents sent a month"],
             ["Mid plan", "Standard: $30/user/month, annual commitment, 100 envelopes per user per year", "Pro: $19.99/month or $215.89/year, up to 5 users, unlimited documents"],
-            ["Upper plan", "Business Pro: $45/user/month, annual commitment, 100 envelopes per user per year", "Business: $49.99/month or $539.89/year, up to 100 users, unlimited documents"],
+            ["Upper plan", "Business Pro: $45/user/month, annual commitment, 100 envelopes per user per year", "Business: $49.99/month or $539.89/year, up to 75 users, unlimited documents"],
             ["Extra users", "Priced per user on Standard and Business Pro", "$9.99/month each on Pro and Business"],
             ["Monthly, no commitment", "Standard and Business Pro offer monthly plans with up to 10 envelopes per user per month; the price is not shown on the pricing page", "Every plan is monthly or yearly; cancel at the end of the period"],
             ["Signers need an account", "No", "No"],
@@ -213,7 +213,7 @@ const page: ContentPage = {
     },
   ],
   related: ["/docusign-alternative", "/e-signature", "/pricing", "/payments", "/change-orders"],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "Truss vs DocuSign for contractors",
 };
 

@@ -25,7 +25,7 @@ export interface PlanTerms {
 export const PLANS: Readonly<Record<PlanId, PlanTerms>> = {
   free: { id: "free", title: "Free", maxMembers: 1, baseCents: 0, baseCentsYearly: 0, seatCents: 0, documentsPerMonth: 3 },
   pro: { id: "pro", title: "Pro", maxMembers: 5, baseCents: 1999, baseCentsYearly: 21589, seatCents: 999, documentsPerMonth: null },
-  business: { id: "business", title: "Business", maxMembers: 100, baseCents: 4999, baseCentsYearly: 53989, seatCents: 999, documentsPerMonth: null },
+  business: { id: "business", title: "Business", maxMembers: 75, baseCents: 4999, baseCentsYearly: 53989, seatCents: 999, documentsPerMonth: null },
 };
 
 export const YEARLY_DISCOUNT_PERCENT = 10;
@@ -34,7 +34,7 @@ export const TRIAL_DAYS = 7;
 /** Next to every way of starting the trial (the billing function's trialNotice, shown on Stripe Checkout too). */
 export const TRIAL_NOTICE = `Card required. You won't be charged until your ${TRIAL_DAYS}-day trial ends. Cancel anytime before then.`;
 export const PLATFORM_FEE_PERCENT = 1;
-/** More users than Business holds is Enterprise. */
+/** More users than Business holds (75, the owner included, since 2026-12-20; it was 100) is Enterprise: contact us. */
 export const ENTERPRISE_ABOVE = PLANS.business.maxMembers;
 
 /** "$19.99"; whole dollars drop the cents ("$0"). */

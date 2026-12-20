@@ -146,7 +146,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "A superintendent or project manager can join your company on Pro (up to 5 users) or Business (up to 100). Teammates can create jobs, upload and send documents, sign, and propose change orders. Billing stays with the owner: only the owner creates invoices, records payments, issues credits and refunds. Read more about [teams in Truss](/team).",
+          text: "A superintendent or project manager can join your company on Pro (up to 5 users) or Business (up to 75). Teammates can create jobs, upload and send documents, sign, and propose change orders. Billing stays with the owner: only the owner creates invoices, records payments, issues credits and refunds. Read more about [teams in Truss](/team).",
         },
         {
           type: "p",
@@ -189,7 +189,7 @@ const page: ContentPage = {
     "/team",
     "/e-signature",
   ],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "Contracts, change orders and draws",
 };
 

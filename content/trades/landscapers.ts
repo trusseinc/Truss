@@ -134,7 +134,7 @@ const page: ContentPage = {
         },
         {
           type: "p",
-          text: "That split works well for landscapers. A foreman can get a lighting change order signed on site, while invoices and payments stay in one person's hands. Pro covers up to 5 users and Business up to 100, at $9.99 a month for each user after the first. See [teammates](/team) for how joining works.",
+          text: "That split works well for landscapers. A foreman can get a lighting change order signed on site, while invoices and payments stay in one person's hands. Pro covers up to 5 users and Business up to 75, at $9.99 a month for each user after the first. See [teammates](/team) for how joining works.",
         },
         {
           type: "screenshot",
@@ -180,7 +180,7 @@ const page: ContentPage = {
     },
   ],
   related: ["/invoicing", "/change-orders", "/guides/deposits-and-progress-billing", "/payments", "/team", "/estimates-and-contracts"],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "Landscaping estimates and invoices",
 };
 

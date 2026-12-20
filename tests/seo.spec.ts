@@ -8,6 +8,8 @@ import { test, watchErrors } from "./fixtures";
 
 const SITE = "https://www.trusspayroll.com";
 const ALL_PATHS = [...STATIC_PAGES.map((p) => p.path), ...CONTENT_PAGES.map((p) => p.path)];
+// The Business limit before 2026-12-20, in any wording. DocuSign's "100 envelopes" is not it.
+const OLD_LIMIT = /\b100 (users|seats|people|members|teammates)|up to 100\b|more than 100\b|25[-–]100/i;
 
 test.describe("every page", () => {
   test.skip(({ browserName, viewport }) => browserName !== "chromium" || (viewport?.width ?? 0) < 1000, "run once");
@@ -93,6 +95,31 @@ test.describe("every page", () => {
     }
     const ld = (await (await request.get("/")).text()).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)?.join("") ?? "";
     expect(ld).toContain("7-day free trial");
+
+    // Business holds 75 users, the owner included (2026-12-20; it was 100), and more than 75 is
+    // Enterprise: llms.txt, llms-full.txt, the JSON-LD offers, and the pages that state it.
+    for (const body of [text, fullText]) {
+      expect(body).toContain("Business ($49.99 a month, 1 user included, up to 75 users)");
+      expect(body).toContain("Enterprise (more than 75 users: contact us, priced by agreement)");
+      expect(body).not.toMatch(OLD_LIMIT);
+    }
+    expect(fullText).toContain("up to 75 users, unlimited documents");
+    expect(ld).toContain("1 user included, up to 75 users; everything in Pro");
+    const stated: Record<string, string> = {
+      "/pricing": "More than 75 users is Enterprise: contact us at TrussHQ@gmail.com.",
+      "/about-truss": "Up to 75",
+      "/web-app": "Business is $49.99 a month for up to 75,",
+      "/compare/docusign": "up to 75 users, unlimited documents",
+      "/docusign-alternative": "$539.89 a year for up to 75,",
+      "/for/contractors": "Business is $49.99 a month for up to 75,",
+      "/for/general-contractors": "Business (up to 75)",
+      "/for/landscapers": "Business up to 75,",
+    };
+    for (const path of ALL_PATHS) {
+      const html = await (await request.get(path)).text();
+      if (stated[path]) expect(html, path).toContain(stated[path]);
+      expect(html, path).not.toMatch(OLD_LIMIT);
+    }
 
     const missing = await page.goto("/no-such-page");
     expect(missing?.status()).toBe(404);

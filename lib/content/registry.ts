@@ -72,7 +72,7 @@ export const CONTENT_PAGES: readonly ContentPage[] = [
 /** The site's other pages (not from content/), for the sitemap, footer and llms.txt. */
 export const STATIC_PAGES = [
   { path: "/", name: "Home", blurb: "What Truss does: e-signatures, invoices, card and bank payments and change orders for contractors.", updated: "2026-12-19" },
-  { path: "/pricing", name: "Pricing", blurb: "Free, Pro ($19.99 a month), Business ($49.99 a month) and Enterprise, with what each includes.", updated: "2026-12-19" },
+  { path: "/pricing", name: "Pricing", blurb: "Free, Pro ($19.99 a month), Business ($49.99 a month) and Enterprise, with what each includes.", updated: "2026-12-20" },
   { path: "/team", name: "Team", blurb: "The founders of Truss: Devan Labbe, CEO, and Shiwaum Khera, CTO.", updated: "2026-12-19" },
   { path: "/guides", name: "Guides", blurb: "Practical guides for contractors on change orders, contracts, invoicing, payment terms and e-signature law.", updated: "2026-12-19" },
 ] as const;

@@ -148,7 +148,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "Free covers 1 user and 3 documents sent for signature a month. Invoices never count toward that limit, so you can bill as much as you like. Pro is $19.99 a month for up to 5 users and Business is $49.99 a month for up to 100, both with unlimited documents, [change orders](/change-orders) and teammates. Extra users are $9.99 a month each, and Pro and Business start with a 7-day free trial.",
+          text: "Free covers 1 user and 3 documents sent for signature a month. Invoices never count toward that limit, so you can bill as much as you like. Pro is $19.99 a month for up to 5 users and Business is $49.99 a month for up to 75, both with unlimited documents, [change orders](/change-orders) and teammates. Extra users are $9.99 a month each, and Pro and Business start with a 7-day free trial.",
         },
         {
           type: "p",
@@ -191,7 +191,7 @@ const page: ContentPage = {
     "/guides/how-to-invoice-as-a-contractor",
     "/pricing",
   ],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "Sign, bill and get paid on every job",
 };
 

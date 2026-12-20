@@ -43,7 +43,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do additional users work?",
-    a: `Pro and Business each include one user. Every additional active user is ${price(PLANS.pro.seatCents)} a month, always billed monthly, also on a yearly plan. Pro allows up to ${PLANS.pro.maxMembers} users and Business up to ${PLANS.business.maxMembers}. Adding or removing a user changes your next bill pro rata.`,
+    a: `Pro and Business each include one user. Every additional active user is ${price(PLANS.pro.seatCents)} a month, always billed monthly, also on a yearly plan. Pro allows up to ${PLANS.pro.maxMembers} users and Business up to ${PLANS.business.maxMembers}. More than ${ENTERPRISE_ABOVE} users is Enterprise: contact us at ${CONTACT_EMAIL}. Adding or removing a user changes your next bill pro rata.`,
   },
   {
     q: "Can I cancel any time?",

@@ -143,7 +143,7 @@ const page: ContentPage = {
       blocks: [
         {
           type: "p",
-          text: "The web app uses the same plans as the iPhone app. Free covers 1 user and 3 documents sent a month, and invoices never count toward that. Pro is $19.99 a month for up to 5 users and Business is $49.99 a month for up to 100, each extra user is $9.99 a month, and both paid plans start with a 7-day free trial. Details are on [pricing](/pricing).",
+          text: "The web app uses the same plans as the iPhone app. Free covers 1 user and 3 documents sent a month, and invoices never count toward that. Pro is $19.99 a month for up to 5 users and Business is $49.99 a month for up to 75, each extra user is $9.99 a month, and both paid plans start with a 7-day free trial. Details are on [pricing](/pricing).",
         },
         {
           type: "p",
@@ -179,7 +179,7 @@ const page: ContentPage = {
     },
   ],
   related: ["/iphone-app", "/e-signature", "/invoicing", "/pricing", "/about-truss"],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "Truss in your browser",
 };
 

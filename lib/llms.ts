@@ -11,7 +11,7 @@ const item = (name: string, path: string, blurb: string) => `- [${name}](${url(p
 /** The facts every answer about Truss needs, in plain Markdown. */
 function keyFacts(): string {
   return [
-    `- Plans: Free ($0: 1 user, ${PLANS.free.documentsPerMonth} documents a month, unlimited invoices); Pro (${price(PLANS.pro.baseCents)} a month, 1 user included, up to ${PLANS.pro.maxMembers} users); Business (${price(PLANS.business.baseCents)} a month, 1 user included, up to ${PLANS.business.maxMembers} users); Enterprise (more than ${PLANS.business.maxMembers} users, priced by agreement).`,
+    `- Plans: Free ($0: 1 user, ${PLANS.free.documentsPerMonth} documents a month, unlimited invoices); Pro (${price(PLANS.pro.baseCents)} a month, 1 user included, up to ${PLANS.pro.maxMembers} users); Business (${price(PLANS.business.baseCents)} a month, 1 user included, up to ${PLANS.business.maxMembers} users); Enterprise (more than ${PLANS.business.maxMembers} users: contact us, priced by agreement).`,
     `- Additional users on Pro and Business: ${price(PLANS.pro.seatCents)} a month each. Yearly billing takes ${YEARLY_DISCOUNT_PERCENT}% off the plan. Pro and Business start with a ${TRIAL_DAYS}-day free trial.`,
     `- Card and bank (ACH) payments run through Stripe on the contractor's own Stripe account. Truss takes ${PLATFORM_FEE_PERCENT}% of each card or bank payment; Stripe charges its own processing fees.`,
     "- Clients sign and pay from a link: no Truss account or app needed.",

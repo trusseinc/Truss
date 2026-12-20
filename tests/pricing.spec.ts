@@ -35,3 +35,20 @@ test("Pricing: Monthly / Yearly by mouse and keyboard", async ({ page }) => {
   await expect(monthly).toHaveAttribute("aria-checked", "true");
   expect(errors).toEqual([]);
 });
+
+// Business holds 75 users, the owner included (2026-12-20; it was 100). More than 75 is Enterprise,
+// whose card says "Contact us" and writes to the contact address.
+test("Pricing: Business stops at 75 users and more is Enterprise, Contact us", async ({ page }) => {
+  await page.goto("/pricing");
+  const business = page.getByRole("region", { name: "Business plan" });
+  await expect(business.getByText("Up to 75 users", { exact: true })).toBeVisible();
+  await expect(business.getByText(/Additional users \$9\.99\/month each, up to 75 users\./)).toBeVisible();
+
+  const enterprise = page.getByRole("region", { name: "Enterprise plan" });
+  await expect(enterprise.getByText("More than 75 users", { exact: true })).toBeVisible();
+  await expect(enterprise.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "mailto:TrussHQ@gmail.com?subject=Truss%20Enterprise");
+
+  const users = page.getByRole("row", { name: /^Users/ });
+  await expect(users.getByRole("cell")).toHaveText(["1", "Up to 5", "Up to 75", "More than 75"]);
+  await expect(page.getByText(/\b100 users|up to 100\b|more than 100\b/i)).toHaveCount(0);
+});

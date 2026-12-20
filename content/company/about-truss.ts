@@ -104,7 +104,7 @@ const page: ContentPage = {
           rows: [
             ["Free", "$0", "1", "3 (invoices never count)", "No"],
             ["Pro", "$19.99/month or $215.89/year", "Up to 5", "Unlimited", "Yes"],
-            ["Business", "$49.99/month or $539.89/year", "Up to 100", "Unlimited", "Yes"],
+            ["Business", "$49.99/month or $539.89/year", "Up to 75", "Unlimited", "Yes"],
           ],
         },
         {
@@ -202,7 +202,7 @@ const page: ContentPage = {
     },
   ],
   related: ["/team", "/pricing", "/web-app", "/iphone-app", "/e-signature", "/for/contractors"],
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   ogLine: "About Truss",
 };
 
