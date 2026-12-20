@@ -10,8 +10,8 @@ import { APP_URL, TABS } from "@/lib/links";
 
 /**
  * The bar across the top: the Wordmark on the left, Home, Pricing and Team in the centre, Log in and
- * a Get started pill on the right; a menu under 768 px. It is the page's own warm colour, with a
- * hairline once the page has scrolled.
+ * a Get started pill on the right; a menu under 768 px, where Home, Pricing, Team and Log in are one
+ * list in one style. It is the page's own warm colour, with a hairline once the page has scrolled.
  */
 export function Header() {
   const pathname = usePathname();
@@ -42,6 +42,9 @@ export function Header() {
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // Every link in the phone menu, Log in included: one size, the current page dark and the rest gray.
+  const menuLink = (current: boolean) =>
+    `block rounded-control px-1 py-3 text-[28px] font-medium leading-tight tracking-[-0.01em] ${current ? "text-text-primary" : "text-text-muted"}`;
 
   return (
     <header className="sticky top-0 z-40">
@@ -103,14 +106,14 @@ export function Header() {
                 <Link
                   href={tab.href}
                   aria-current={isActive(tab.href) ? "page" : undefined}
-                  className={`block rounded-control px-1 py-3 text-[28px] font-medium leading-tight tracking-[-0.01em] ${isActive(tab.href) ? "text-text-primary" : "text-text-muted"}`}
+                  className={menuLink(isActive(tab.href))}
                 >
                   {tab.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={APP_URL} className="block rounded-control px-1 py-3 text-[17px] font-medium text-text-primary">
+              <a href={APP_URL} className={menuLink(false)}>
                 Log in
               </a>
             </li>

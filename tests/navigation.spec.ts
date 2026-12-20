@@ -61,3 +61,40 @@ test("Team: both founders, photos loaded, Devan first", async ({ page }) => {
   await expect(page.locator("main").getByRole("link", { name: "Get started" })).toHaveAttribute("href", "https://app.trusspayroll.com");
   expect(errors).toEqual([]);
 });
+
+// The phone menu: Home, Pricing, Team and Log in are one list in one style. The current page is
+// dark and the other three are gray; Get started stays a button under them.
+for (const width of [375, 430]) {
+  for (const target of PAGES) {
+    test(`phone menu at ${width} px on ${target.link}: four links, one style`, async ({ page }) => {
+      test.skip((page.viewportSize()?.width ?? 1440) >= 768, "the phone menu only");
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(target.path);
+      await page.getByRole("button", { name: "Open menu" }).click();
+      const links = page.locator("#site-menu ul a");
+      await expect(links).toHaveText(["Home", "Pricing", "Team", "Log in"]);
+      const styles = await links.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          const box = node.getBoundingClientRect();
+          return {
+            look: [style.fontSize, style.fontWeight, style.lineHeight, style.letterSpacing, style.fontFamily, style.padding, style.display].join(" | "),
+            height: box.height,
+            left: box.left,
+            color: style.color,
+          };
+        }),
+      );
+      expect(new Set(styles.map((s) => s.look)).size, JSON.stringify(styles)).toBe(1);
+      expect(new Set(styles.map((s) => s.height)).size, "one row height").toBe(1);
+      expect(new Set(styles.map((s) => s.left)).size, "one left edge").toBe(1);
+      expect(styles[0].look.startsWith("28px | 500"), styles[0].look).toBe(true);
+      // One dark link (the current page) and three gray ones, Log in among the gray.
+      const current = PAGES.indexOf(target);
+      const others = styles.filter((_, index) => index !== current).map((s) => s.color);
+      expect(new Set(others).size, "the other three share one color").toBe(1);
+      expect(styles[current].color).not.toBe(others[0]);
+      await expect(page.locator("#site-menu").getByRole("link", { name: "Get started" })).toBeVisible();
+    });
+  }
+}
